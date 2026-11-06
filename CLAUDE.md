@@ -78,7 +78,7 @@ Two passwords open the gate, both in `SITE.gate`:
 | Password | Opens the site | Shows Friday |
 |---|---|---|
 | `baci` | yes | no |
-| `spritz` | yes | yes |
+| `espresso` | yes | yes |
 
 The gate stores which password opened it, so the Friday card follows that
 guest to every later visit: a bookmark, a retyped address, a link that lost
@@ -89,12 +89,12 @@ the parameter**, which is the only thing a URL cannot do.
 
 | Option | Does |
 |---|---|
-| `?k=baci` / `?k=spritz` | Skips the password screen, carrying that password's entitlement |
+| `?k=baci` / `?k=espresso` | Skips the password screen, carrying that password's entitlement |
 | `?lang=it` | Opens in Italian. `?lang=en` forces English |
 | `?f=11` | Shows Friday. Any other value of `f` removes it |
 
 `?f=11` is an override for one-off links, remembered like the password is. It
-cannot take Friday away from someone holding `spritz`: the password is the
+cannot take Friday away from someone holding `espresso`: the password is the
 stronger statement.
 
 ### Ready to send
@@ -102,8 +102,8 @@ stronger statement.
 ```
 Saturday only, English     https://orlando-and-sofia.com/?k=baci
 Saturday only, Italian     https://orlando-and-sofia.com/?k=baci&lang=it
-Friday and Saturday, EN    https://orlando-and-sofia.com/?k=spritz
-Friday and Saturday, IT    https://orlando-and-sofia.com/?k=spritz&lang=it
+Friday and Saturday, EN    https://orlando-and-sofia.com/?k=espresso
+Friday and Saturday, IT    https://orlando-and-sofia.com/?k=espresso&lang=it
 ```
 
 ### The gate card is deliberately bare
@@ -675,7 +675,7 @@ for paper and ready, just unused.
 There is no test suite. The checks that have caught real bugs:
 
 - `scrollWidth <= clientWidth` at 1440 / 1200 / 1100 / 820 / 768 / 390 / 320,
-  both languages, and with both `?k=baci` and `?k=spritz` (one card or two)
+  both languages, and with both `?k=baci` and `?k=espresso` (one card or two)
 - No failed requests, no page errors
 - Screenshot the section you changed and actually look at it
 

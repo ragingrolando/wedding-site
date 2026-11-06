@@ -85,10 +85,10 @@ faking a success. No reply can be silently lost.
 ## The soft gate
 
 Visitors land on a password screen before they see anything. Two passwords open
-it, `baci` and `spritz`, both set in the `gate` block of `content.js`. Case and
+it, `baci` and `espresso`, both set in the `gate` block of `content.js`. Case and
 spaces are ignored, and the browser remembers which one was used.
 
-Guests who arrive on a link ending **`?k=baci`** or **`?k=spritz`** skip the
+Guests who arrive on a link ending **`?k=baci`** or **`?k=espresso`** skip the
 screen entirely. Put the right one on each invitation and nobody has to type
 anything. Which password a guest gets also decides whether they see the Friday
 drinks: see **Guest links** below.
@@ -110,7 +110,7 @@ There are two passwords, both in the `gate` block of `content.js`:
 | Password | Opens the site | Shows Friday |
 |---|---|---|
 | `baci` | yes | no |
-| `spritz` | yes | yes |
+| `espresso` | yes | yes |
 
 Send each guest the one that matches their invitation. The gate remembers
 which password opened it, so the Friday card follows that guest to every
@@ -123,13 +123,13 @@ This is the robust mechanism. Prefer it.
 
 | Option | Does |
 |---|---|
-| `?k=baci` / `?k=spritz` | Skips the password screen, carrying that password's entitlement |
+| `?k=baci` / `?k=espresso` | Skips the password screen, carrying that password's entitlement |
 | `?lang=it` | Opens in Italian. `?lang=en` forces English |
 | `?f=11` | Shows Friday. Any other value of `f` takes it away again |
 
 `?f=11` is an override for one-off links, so you can give somebody Friday
 without changing their password. It is remembered like the password is. It
-cannot take Friday away from someone holding `spritz`, because the password
+cannot take Friday away from someone holding `espresso`, because the password
 is the stronger statement of the two.
 
 **Ready to send**
@@ -142,10 +142,10 @@ Saturday only, Italian
 https://ragingrolando.github.io/wedding-site/?k=baci&lang=it
 
 Friday and Saturday, English
-https://ragingrolando.github.io/wedding-site/?k=spritz
+https://ragingrolando.github.io/wedding-site/?k=espresso
 
 Friday and Saturday, Italian
-https://ragingrolando.github.io/wedding-site/?k=spritz&lang=it
+https://ragingrolando.github.io/wedding-site/?k=espresso&lang=it
 ```
 
 ### What this does not do

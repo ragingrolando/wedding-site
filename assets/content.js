@@ -80,7 +80,7 @@ const SITE = {
      fridayPassword  same, and also shows the Friday pre-drinks card
      hint            shown under the field, optional, leave "" to hide
 
-     Guests who arrive on a link ending ?k=baci or ?k=spritz skip the gate,
+     Guests who arrive on a link ending ?k=baci or ?k=espresso skip the gate,
      with whatever that password carries. Put the right one on each invite
      and nobody has to type anything.                                       */
   gate: {
@@ -91,7 +91,7 @@ const SITE = {
        which version of the day someone sees. Change either freely.
        Neither is a secret: this file is public. */
     password:       "baci",
-    fridayPassword: "spritz",
+    fridayPassword: "espresso",
     /* title, blurb and hint were removed on request. main.js omits each of
        them when the key is absent, so the card closes up cleanly. Add any
        of them back as { en: "...", it: "..." } and it reappears. */

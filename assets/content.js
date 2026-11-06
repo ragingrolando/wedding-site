@@ -224,13 +224,12 @@ const SITE = {
     lead:  { en: "Summer Chic & Colourful", it: "Chic Estivo & Colorato" },
     body: {
       en: [
-        "The guide dress code is Summer Chic & Colourful. Think linen suits and summer dresses on a hot Italian summer day. We want everyone to be comfortable, colourful, and happy. We honestly don't mind if you wear a tie or not, or if you don't want to wear heels.",
+        "The guide dress code is Summer Chic & Colourful. Think linen suits and summer dresses on a hot Italian summer day. We want everyone to be comfortable, colourful, and happy.",
         "A few things to keep in mind: It is likely to be very hot and the floor is mainly grass, so consider this when choosing your fabric and shoes.",
         "If you're not sure, drop us a text."
       ],
       it: [
         "Il dress code consigliato è: Chic Estivo & Colorato. Immaginate completi in lino e abiti estivi da indossare durante una calda giornata d’estate italiana. Vogliamo che tutti si sentano a proprio agio, eleganti, colorati e felici.",
-        "Non ci importa se scegliete di indossare la cravatta oppure no, o se preferite evitare i tacchi.",
         "Alcune cose da tenere a mente: È molto probabile che faccia caldo e gran parte della location sarà su prato, quindi vi consigliamo di tenerne conto nella scelta dei tessuti e delle scarpe.",
         "Se avete dubbi, scriveteci pure un messaggio."
       ]

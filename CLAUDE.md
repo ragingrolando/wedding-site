@@ -604,6 +604,7 @@ corrected**, on Orlando's word. Line numbers are `assets/content.js`:
 
 Rows 8 and 9 are now moot: the whole "no T-shirts, trainers or blue jeans"
 sentence was deleted on request in November 2026, in both languages.
+The "tie or not ... heels" sentence before it went the same way.
 
 Everything else is verbatim, apart from content changes Orlando has asked
 for since (November 2026): the schedule retimed (arrival 15:30, ceremony

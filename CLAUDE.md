@@ -665,10 +665,12 @@ for paper and ready, just unused.
 - **Renaming an image breaks the site** unless `content.js` is updated in the
   same commit. This has happened twice.
 - Claude works on a per-session `claude/...` branch and pushes there first,
-  then fast-forwards `main` once you have seen the change. **Pushing `main`
-  is the deploy**, so that second push is the one that changes the live site.
+  then fast-forwards `main` **straight away, without asking**. Orlando's
+  standing instruction: *"all changes, deploy immediately always."* **Pushing
+  `main` is the deploy**, so that second push is the one that changes the live
+  site.
   Session branches so far: `claude/recreate-wedding-site-rw52wx`,
-  `claude/wedding-site-handover-dmugik`.
+  `claude/wedding-site-handover-dmugik`, `claude/gracious-clarke-whxa9i`.
 
 ### Verifying a change
 

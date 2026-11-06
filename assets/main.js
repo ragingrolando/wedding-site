@@ -510,7 +510,8 @@
         dl.appendChild(el("dt", { text: t(r.label) }));
         dl.appendChild(el("dd", { text: r.value }));
       });
-      kids.push(el("div", { class: "bank" }, [dl]));
+      var card = SITE.gifts.bankTitle ? [el("h3", { text: t(SITE.gifts.bankTitle) }), dl] : [dl];
+      kids.push(el("div", { class: "bank" }, card));
     }
     return section("gifts", kids);
   }

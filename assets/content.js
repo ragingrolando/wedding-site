@@ -128,8 +128,8 @@ const SITE = {
     mode:     "link",
     joyUrl:   "https://withjoy.com/orlando-and-sofia/rsvp",
     endpoint: "",
-    deadline: { en: "Please RSVP by 31 January 2027",
-                it: "Ti chiediamo di confermare entro il 31 Gennaio 2027" }
+    deadline: { en: "Please RSVP by 30 April 2027",
+                it: "Ti chiediamo di confermare entro il 30 Aprile 2027" }
   },
 
   /* -------------------------------------------------------------- nav order
@@ -195,13 +195,13 @@ const SITE = {
     subtitle: { en: "Saturday, 12 June 2027 · Villa Zarri",
                 it: "Sabato 12 Giugno 2027 · Villa Zarri" },
     items: [
-      { time: "16:00", name: { en: "Arrival", it: "Arrivo" },
+      { time: "15:30", name: { en: "Arrival", it: "Arrivo" },
         note: { en: "Guests are welcome from 15:30.",
                 it: "Gli ospiti sono benvenuti dalle 15:30." } },
-      { time: "16:30", name: { en: "Ceremony", it: "Cerimonia" },
+      { time: "16:00–17:00", name: { en: "Ceremony", it: "Cerimonia" },
         note: { en: "The bit where we say “sì”.",
                 it: "Quando diciamo “sì”." } },
-      { time: "18:00", name: { en: "Aperitivo", it: "Aperitivo" },
+      { time: "17:00", name: { en: "Aperitivo", it: "Aperitivo" },
         note: { en: "Aperol, nibbles and “ciao” to the newly married couple.",
                 it: "Aperol, stuzzichini e chiacchiere con gli sposi." } },
       { time: "19:30", name: { en: "Dinner", it: "Cena" },
@@ -224,13 +224,13 @@ const SITE = {
     lead:  { en: "Summer Chic & Colourful", it: "Chic Estivo & Colorato" },
     body: {
       en: [
-        "The guide dress code is Summer Chic & Colourful. Think linen suits and summer dresses on a hot Italian summer day. We want everyone to be comfortable, colourful, and happy. We honestly don't mind if you wear a tie or not, or if you don't want to wear heels. We only ask that you don't wear T-shirts, trainers or blue jeans.",
+        "The guide dress code is Summer Chic & Colourful. Think linen suits and summer dresses on a hot Italian summer day. We want everyone to be comfortable, colourful, and happy. We honestly don't mind if you wear a tie or not, or if you don't want to wear heels.",
         "A few things to keep in mind: It is likely to be very hot and the floor is mainly grass, so consider this when choosing your fabric and shoes.",
         "If you're not sure, drop us a text."
       ],
       it: [
         "Il dress code consigliato è: Chic Estivo & Colorato. Immaginate completi in lino e abiti estivi da indossare durante una calda giornata d’estate italiana. Vogliamo che tutti si sentano a proprio agio, eleganti, colorati e felici.",
-        "Non ci importa se scegliete di indossare la cravatta oppure no, o se preferite evitare i tacchi. Vi chiediamo solo di non indossare magliette, scarpe da ginnastica o jeans .",
+        "Non ci importa se scegliete di indossare la cravatta oppure no, o se preferite evitare i tacchi.",
         "Alcune cose da tenere a mente: È molto probabile che faccia caldo e gran parte della location sarà su prato, quindi vi consigliamo di tenerne conto nella scelta dei tessuti e delle scarpe.",
         "Se avete dubbi, scriveteci pure un messaggio."
       ]
@@ -242,17 +242,10 @@ const SITE = {
     title: { en: "Transport", it: "Trasporti" },
     blocks: [
       {
-        heading: { en: "Shuttle:", it: "Navetta:" },
-        body: {
-          en: ["We are looking to organize a few shuttles, more information to follow..."],
-          it: ["Stiamo organizzando alcune navette, seguiranno maggiori informazioni..."]
-        }
-      },
-      {
         heading: { en: "Taxis:", it: "Taxi:" },
         body: {
-          en: ["We would encourage you to book a taxi in advance, but there are also available apps that will allow you to call it at the time you need it."],
-          it: ["Vi consigliamo di prenotare taxi in anticipo utilizzando i numeri di telefono qui sotto. Altrimenti, potete utilizzare alcune app per chiamare un taxi direttamente al momento del bisogno."]
+          en: ["These are some services you can use:"],
+          it: ["Ecco alcuni servizi che potete utilizzare:"]
         },
         phones: [
           { name: "Taxi Co.Ta.Bo",    number: "+39 051372727" },
@@ -280,11 +273,13 @@ const SITE = {
       { name: "Hotel Brun",                km: 7.6, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/96d47209-7d34-465e-826f-daa324b47ddc" },
       { name: "Hotel Touring Bologna",     km: 8.0, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/8c21ca0c-f5f4-43b9-9cce-958410b7df87" },
       { name: "Saragozza Apartments",      km: 8.0, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/c7d95b56-0339-47bf-9799-0e860990a09a" },
-      { name: "Residence Porta Saragozza", km: 8.2, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/0f0d8688-9300-4298-b171-162b4a656488" },
       { name: "Hotel Porta San Mamolo",    km: 8.2, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/743384be-52f2-4cae-b74f-ca43629975c8" },
       { name: "Hotel Cavour",              km: 7.1, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/fe46fe94-33a3-4720-91ce-cb5bd18c66e1" },
       { name: "Art Hotel Orologio",        km: 7.4, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/832b2412-5321-47b8-a29a-39c0b1edf59f" },
-      { name: "Hotel Metropolitan",        km: 6.9, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/465e7038-b3f2-46fe-9f21-a2b328b353d6" }
+      { name: "Hotel Metropolitan",        km: 6.9, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/465e7038-b3f2-46fe-9f21-a2b328b353d6" },
+      /* km for these two is estimated from neighbouring hotels, not measured. */
+      { name: "Hotel Roma",                km: 7.4, url: "https://withjoy.com/orlando-and-sofia/hotel/c5fb212f-3407-4736-a575-b650feeac2f9?skipAvailabilityCheck=true&utm_campaign=hotel_form&utm_medium=web&utm_source=admin_accommodations" },
+      { name: "Hotel Corona d'Oro",        km: 7.2, url: "https://withjoy.com/stays/cdb86952-0cc7-4c3a-91f0-b72ad377bdee?checkIn=2027-06-11&checkOut=2027-06-13&currency=GBP&eventId=bb485b26-b11f-55c8-a88e-7e446cc5dfa6&provider=zh&utm_campaign=hotel_form&utm_medium=web&utm_source=admin_accommodations" }
     ]
   },
 
@@ -294,8 +289,8 @@ const SITE = {
     items: [
       {
         q: { en: "What’s the RSVP deadline?", it: "Entro quando bisogna dare conferma?" },
-        a: { en: ["Please RSVP by November 1."],
-             it: ["Ti chiediamo di confermare la tua presenza entro l'1 Novembre."] },
+        a: { en: ["Please RSVP by 30 April 2027."],
+             it: ["Ti chiediamo di confermare la tua presenza entro il 30 Aprile 2027."] },
         /* Joy's answer ended "Click here to RSVP" as a link. */
         link: { en: "Click here to RSVP", it: "Clicca qui per rispondere all’invito" }
       },
@@ -321,8 +316,8 @@ const SITE = {
       },
       {
         q: { en: "Is the wedding indoors or outdoors?", it: "L'evento sarà all'interno o all'esterno?" },
-        a: { en: ["Our ceremony, reception and dinner will be outdoors. Should it rain, we have a plan B to be inside."],
-             it: ["Cerimonia, aperitivo e cena saranno all'aperto. Il piano B è all'interno qualora piovesse."] }
+        a: { en: ["Our ceremony, reception and dinner will be outdoors. Should it rain, we have a plan B to be inside. Dancing is indoors."],
+             it: ["Cerimonia, aperitivo e cena saranno all'aperto. Il piano B è all'interno qualora piovesse. Le danze saranno al chiuso."] }
       },
       {
         q: { en: "How do I get to and from the venue?", it: "Come raggiungere la location e come rientrare dopo l’evento?" },
@@ -354,19 +349,24 @@ const SITE = {
     title: { en: "Gift List", it: "Regali" },
     body: {
       en: [
-        "We mean this: having you with us on the day is a gift in itself and we don't expect any additional contributions. We appreciate the efforts and resources you are investing to celebrate in Bologna.",
+        "Having you with us on the day is a gift in itself and we don't expect any additional contributions. We appreciate the efforts and resources you are investing to celebrate in Bologna.",
         "However, if you still feel like this is not enough and wish to contribute to our honeymoon, our details are as follows:"
       ],
       it: [
-        "Lo diciamo davvero: avervi con noi in questa giornata è il regalo di per sé e non ci aspettiamo altro. Apprezziamo lo sforzo e le risorse impiegate per festeggiarci a Bologna.",
+        "Avervi con noi in questa giornata è il regalo di per sé e non ci aspettiamo altro. Apprezziamo lo sforzo e le risorse impiegate per festeggiarci a Bologna.",
         "Se però pensate che questo non sia abbastanza davvero e desiderate contribuire al nostro viaggio di nozze, qui sotto trovate i nostri riferimenti:"
       ]
     },
-    /* Fill these in when you are ready. Any row left empty is hidden. */
+    /* Heading on the bank card. Delete the key to drop it. */
+    bankTitle: "Honey Mooney",
+    /* Any row left empty is hidden. */
     bank: [
-      { label: { en: "Account name", it: "Intestatario" }, value: "" },
-      { label: { en: "IBAN",         it: "IBAN"         }, value: "" },
-      { label: { en: "BIC / SWIFT",  it: "BIC / SWIFT"  }, value: "" }
+      { label: { en: "Name",           it: "Intestatario"   }, value: "Orlando Wethered" },
+      { label: { en: "Bank",           it: "Banca"          }, value: "Monzo Bank" },
+      { label: { en: "Account number", it: "Numero di conto" }, value: "73197602" },
+      { label: { en: "Sort code",      it: "Sort code"      }, value: "04-00-04" },
+      { label: { en: "IBAN",           it: "IBAN"           }, value: "GB22 MONZ 0400 0473 1976 02" },
+      { label: { en: "BIC",            it: "BIC"            }, value: "MONZGB2L" }
     ]
   },
 

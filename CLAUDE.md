@@ -602,7 +602,14 @@ corrected**, on Orlando's word. Line numbers are `assets/content.js`:
 | 8 | "don't wear **T-shirt**, trainers" | T-shirts | 207 |
 | 9 | "...or blue jeans" (no full stop) | full stop added | 207 |
 
-Everything else is verbatim. The dress code appears three times (lines 162,
+Rows 8 and 9 are now moot: the whole "no T-shirts, trainers or blue jeans"
+sentence was deleted on request in November 2026, in both languages.
+
+Everything else is verbatim, apart from content changes Orlando has asked
+for since (November 2026): the schedule retimed (arrival 15:30, ceremony
+16:00-17:00, aperitivo 17:00), the shuttle block removed, the taxi intro
+rewritten, the RSVP deadline moved to 30 April 2027, "We mean this" cut
+from the gift list, and the Monzo details added under "Honey Mooney". The dress code appears three times (lines 162,
 204, 207) and all three now read "Chic".
 
 ### The Italian is now complete
@@ -689,8 +696,9 @@ back to Georgia and typography changes cannot be judged.
 
 ## Still open
 
-1. **`gifts.bank`** has empty `value` fields for account name, IBAN and BIC.
-   The section renders without them.
+1. **The two newest hotels' km are estimates.** Hotel Roma (7.4) and Hotel
+   Corona d'Oro (7.2) were placed by their neighbours, not measured. The
+   Corona d'Oro link is a Joy "stays" search pinned to 11-13 June in GBP.
 2. **The teal.** `--verdigris` is the only cool colour on the page and the
    choice most likely to be wrong. Never resolved.
 3. Never started, and would need confirming first: splitting the long Bologna

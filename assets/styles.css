@@ -516,9 +516,11 @@ p+p{margin-top:.85em}
 
 /* ------------------------------------------------------------------ timeline */
 .timeline{max-width:680px;margin:0 auto;position:relative}
-.timeline::before{content:"";position:absolute;left:86px;top:14px;bottom:14px;
+.timeline::before{content:"";position:absolute;left:120px;top:14px;bottom:14px;
   width:1px;background:var(--line)}
-.tl-item{position:relative;display:grid;grid-template-columns:66px 1fr;gap:40px;padding:0 0 36px}
+/* 100px fits a range like 16:00–17:00 on one line. Phones keep 52px and
+   let a range break after the dash. */
+.tl-item{position:relative;display:grid;grid-template-columns:100px 1fr;gap:40px;padding:0 0 36px}
 .tl-item:last-child{padding-bottom:0}
 .tl-time{font-family:var(--util);font-size:14px;font-weight:var(--wt-util-strong);letter-spacing:.02em;
   text-align:right;padding-top:5px;color:var(--verdigris)}
@@ -583,6 +585,8 @@ p+p{margin-top:.85em}
 .bank dt{font-family:var(--util);font-size:11px;font-weight:var(--wt-util-strong);letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink-52)}
 .bank dd{font-family:var(--util);font-size:15px;word-break:break-all}
+.bank dd{overflow-wrap:anywhere;word-break:normal}
+.bank h3{font-family:var(--display);font-weight:var(--wt-display);font-size:22px;text-align:center;margin:0 0 20px}
 
 /* ------------------------------------------------------------------ bologna */
 /* The painting sits beside the opening paragraphs rather than above them.
@@ -918,4 +922,15 @@ footer p{max-width:none;margin-top:14px;font-family:var(--util);font-size:11px;
       rgba(247,244,236,.16) 76%,
       rgba(247,244,236,0)   100%);
   }
+}
+
+/* One block of taxis on its own: keep it to a readable width. */
+#transport .cols{max-width:620px;margin-inline:auto}
+/* Small phones: label above value, or "Account number" squeezes the
+   values into one-word columns. */
+@media (max-width:440px){
+  .bank{padding:24px 22px}
+  .bank dl{grid-template-columns:1fr;gap:4px}
+  .bank dd{margin:0 0 14px}
+  .bank dd:last-child{margin-bottom:0}
 }

@@ -274,13 +274,13 @@ inside a `p` is not centring the `p`; give it `margin-inline:auto`.
 ### Places to Stay: the wedding discount
 
 Hotel Touring Bologna gives wedding guests a small discount if they mention
-Orlando & Sofia's wedding when booking (agreed with the hotel, November
-2026). A hotel with a `perk` in `content.js` is listed **first and full
-width**, under a "Wedding discount" / "Sconto per gli invitati" label
-(`stay.perkLabel`), with a rust rule down its left edge. Add `perk` to
-another hotel and it joins the top; the rest keep their order. The tile
-still links to the hotel's Joy page, so whether the discount stacks with
-the Joy group rate is the hotel's call, not the site's.
+the wedding when booking (agreed with the hotel, November 2026). It is
+**deliberately quiet**: one small grey line under the hotel name, in its
+usual place in the list. It was first built full width, first in the list,
+with a label and a rust rule; Orlando said that was too big and highlighted.
+Add `perk` to another hotel and it gets the same line. `.hotels a` has
+`height:100%` so tiles sharing a row stay level when one carries a perk.
+The tile still links to the hotel's Joy page.
 
 ### Small touches
 

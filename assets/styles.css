@@ -543,21 +543,15 @@ p+p{margin-top:.85em}
 /* --------------------------------------------------------------------- stay */
 .hotels{list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .hotels a{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;box-sizing:border-box;
   text-decoration:none;padding:15px 18px;background:var(--card);
   border:1px solid var(--line);border-radius:3px;transition:border-color .2s,background .2s;
 }
 .hotels a:hover{border-color:var(--verdigris);background:var(--paper)}
 .hotels .km{font-family:var(--util);font-size:13px;color:var(--ink-52);white-space:nowrap}
-/* A hotel with a deal for wedding guests: full width, first in the list,
-   a rust rule down its left edge and a small caps label in the accent. */
-.hotels .has-perk{grid-column:1/-1}
-.hotels .has-perk a{border-left:3px solid var(--portico-deep);padding:16px 20px 17px}
-.hotel-main{display:flex;flex-direction:column;gap:3px}
-.perk-tag{font-family:var(--util);font-size:11px;font-weight:var(--wt-util-strong);
-  letter-spacing:.16em;text-transform:uppercase;color:var(--portico-deep)}
-.hotel-name{font-size:19px;font-weight:var(--wt-body-strong);line-height:1.3}
-.perk{font-size:16px;color:var(--ink-72);line-height:1.45}
+/* A hotel with a deal for wedding guests: one small line under the name. */
+.hotel-main{display:flex;flex-direction:column;gap:2px}
+.perk{font-size:14px;color:var(--ink-72);line-height:1.35}
 
 /* ---------------------------------------------------------------------- faq */
 /* The Bologna lists share this accordion (.bol-acc); see the Bologna block

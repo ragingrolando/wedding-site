@@ -237,18 +237,16 @@ const SITE = {
      group rate and the ORLANDO-SOFIA code actually live.                    */
   stay: {
     title: { en: "Places to Stay", it: "Dove alloggiare" },
-    perkLabel: { en: "Wedding discount", it: "Sconto per gli invitati" },
     intro: {
       en: ["We've sorted guest accommodation through Joy. To ensure your stay is included with the wedding group, please book one of the hotel options below using the wedding code ORLANDO-SOFIA."],
       it: ["Abbiamo organizzato gli alloggi tramite Joy. Per essere inseriti nel gruppo del matrimonio, prenotate una delle strutture qui sotto usando il codice ORLANDO-SOFIA."]
     },
     hotels: [
       { name: "Hotel Brun",                km: 7.6, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/96d47209-7d34-465e-826f-daa324b47ddc" },
-      /* perk: a deal for wedding guests. A hotel with one is listed first,
-         full width, under a "Wedding discount" label (stay.perkLabel). */
+      /* perk: a deal for wedding guests, shown as a small line under the name. */
       { name: "Hotel Touring Bologna",     km: 8.0, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/8c21ca0c-f5f4-43b9-9cce-958410b7df87",
-        perk: { en: "Mention Orlando & Sofia’s wedding when you book for a small discount.",
-                it: "Dite che venite al matrimonio di Orlando e Sofia quando prenotate: vi faranno un piccolo sconto." } },
+        perk: { en: "Mention our wedding when booking for a small discount",
+                it: "Citate il nostro matrimonio quando prenotate: piccolo sconto" } },
       { name: "Saragozza Apartments",      km: 8.0, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/c7d95b56-0339-47bf-9799-0e860990a09a" },
       { name: "Hotel Porta San Mamolo",    km: 8.2, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/743384be-52f2-4cae-b74f-ca43629975c8" },
       { name: "Hotel Cavour",              km: 7.1, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/fe46fe94-33a3-4720-91ce-cb5bd18c66e1" },

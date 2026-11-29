@@ -513,6 +513,10 @@ p+p{margin-top:.85em}
   .event-bay{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:16px}
   .event-facts{grid-row:span 3;grid-template-rows:subgrid}
   .event-foot{align-self:start}
+  /* A card with no dress code has two facts, not three. Its foot moves up
+     into the empty third row rather than leaving a hole there. */
+  .no-dress .event-facts{grid-row:span 2}
+  .no-dress .event-foot{grid-row:span 2}
 }
 /* Two quiet links, not two outlined pills. */
 .event-acts{

@@ -159,19 +159,20 @@ const SITE = {
         weekday: { en: "Friday",               it: "Venerdì" },
         date:    { en: "11 June 2027",         it: "11 Giugno 2027" },
         name:    { en: "Welcome Drinks",       it: "Aperitivo di benvenuto" },
-        time:    { en: "16:00 to 21:00", it: "Dalle 16:00 alle 21:00" },
+        time:    { en: "From around 17:00\nExact time to be confirmed",
+                   it: "Dalle 17:00 circa\nOrario esatto da confermare" },
         /* The venue is not booked yet. tbc hides the Directions link; delete
            it and fill in venue and address once it is. */
         tbc:     true,
-        venue:   { en: "Venue TBC", it: "Luogo da confermare" },
-        address: { en: "Central Bologna", it: "Centro di Bologna" },
-        dress:   { en: "Casual, whatever your heart desires",
-                   it: "Casual, come desideri" },
+        venue:   { en: "Location to be confirmed", it: "Luogo da confermare" },
+        address: { en: "Bologna city centre", it: "Centro di Bologna" },
+        /* No dress code on Friday, removed on request. A missing dress
+           renders no Dress code row at all. */
         note: {
-          en: "For those of you travelling from out of town, we're hosting a small welcome drinks in the heart of Bologna. There will be some food (!) but we would not count this as dinner.",
-          it: "Per chi arriva da fuori città, organizziamo un piccolo aperitivo di benvenuto nel cuore di Bologna. Ci sarà qualcosa da mangiare (!) ma non consideratelo una cena."
+          en: "For those of you travelling from out of town, we're organising to meet for drinks somewhere in the heart of Bologna.",
+          it: "Per chi arriva da fuori città, ci stiamo organizzando per trovarci a bere qualcosa nel cuore di Bologna."
         },
-        cal: { start: "2027-06-11T16:00:00", end: "2027-06-11T21:00:00" }
+        cal: { start: "2027-06-11T17:00:00", end: "2027-06-11T21:00:00" }
       },
       {
         weekday: { en: "Saturday",               it: "Sabato" },

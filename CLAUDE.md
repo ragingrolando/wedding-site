@@ -14,7 +14,7 @@ decided and why, and what is still open.
 | Date | Saturday 12 June 2027 |
 | Venue | Villa Zarri, Via Ronco 1, 40013 Castel Maggiore BO, Italy |
 | Ceremony | 16:00, guests welcome from 15:30; celebrating until 02:00 |
-| Friday drinks | 11 June, 16:00–21:00, central Bologna, **venue TBC** |
+| Friday drinks | 11 June, from around 17:00, central Bologna, **time and venue TBC** |
 | Languages | English and Italian |
 | Live at | `https://orlando-and-sofia.com` |
 
@@ -249,8 +249,14 @@ close the Order of Events; that whole section (timeline, nav link
 "Schedule", its content and CSS) was removed on request in November 2026,
 and the row moved here. Recover it from `69c1a7b` if it is ever wanted.
 
+**Friday has no dress code** (removed on request, November 2026). An event
+without `dress` renders no Dress code row and gets `.no-dress`, which moves
+its foot up into the empty third row so the card has no hole. Its time reads
+"From around 17:00" / "Exact time to be confirmed"; the calendar file starts
+at 17:00 and still ends at 21:00 as a placeholder.
+
 **The Friday venue is TBC.** `tbc: true` on the event hides the Directions
-link, which would otherwise map-search "Venue TBC". When it is booked: fill in
+link, which would otherwise map-search "Location to be confirmed". When it is booked: fill in
 `venue` and `address`, delete `tbc`. The calendar file still carries "Venue
 TBC, Central Bologna" as its location until then.
 

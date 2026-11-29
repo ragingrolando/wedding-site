@@ -340,7 +340,7 @@
       var venue = t(ev.venue);
       var where = venue ? venue + ", " + t(ev.address) : t(ev.address);
       /* A venue still to be confirmed gets no Directions link: it would send
-         guests to a map search for the words "Venue TBC". */
+         guests to a map search for "Location to be confirmed". */
       var acts = el("div", { class: "event-acts" }, [
         el("a", { class: "btn ghost small", href: icsHref(t(ev.name), ev.cal.start, ev.cal.end, where, t(ev.note)),
                   download: "orlando-sofia-" + ev.cal.start.slice(0, 10) + ".ics",
@@ -363,7 +363,7 @@
 
          Note and links share one foot block, so a card without a note has no
          empty row and no doubled gap above its links. */
-      return el("article", { class: "event" }, [
+      return el("article", { class: "event" + (ev.dress ? "" : " no-dress") }, [
         el("div", { class: "event-arch" }, [
           el("p", { class: "event-weekday", text: t(ev.weekday) }),
           el("p", { class: "event-date", text: t(ev.date) })
@@ -376,7 +376,7 @@
               venue ? el("strong", { text: venue }) : null,
               el("span", { text: t(ev.address) })
             ]),
-            fact(SITE.ui.dressLabel, [document.createTextNode(t(ev.dress))])
+            ev.dress ? fact(SITE.ui.dressLabel, [document.createTextNode(t(ev.dress))]) : null
           ]),
           el("div", { class: "event-foot" }, [
             t(ev.note) ? el("p", { class: "event-note", text: t(ev.note) }) : null,

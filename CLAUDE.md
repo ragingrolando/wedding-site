@@ -241,7 +241,8 @@ calendar file runs 16:00 to 02:00 on the 13th. Side by side, Friday's
 one-line time leaves a gap under it, because the cards share rows so
 "Where" stays level across the pair.
 
-**The dancer row closes the section** (`dancer-strip-inline`). It used to
+**The dancer row closes the section** (`dancer-strip-inline`, 512px, cut
+20% from 640 on request). It used to
 close the Order of Events; that whole section (timeline, nav link
 "Schedule", its content and CSS) was removed on request in November 2026,
 and the row moved here. Recover it from `69c1a7b` if it is ever wanted.
@@ -269,6 +270,17 @@ third `fold()`. Open one by default with `open: ""` in its attributes.
 `.subhead`, the old centred food heading, went with this. Its lesson stays
 true everywhere: `p` carries `max-width:var(--measure)`, so centring the text
 inside a `p` is not centring the `p`; give it `margin-inline:auto`.
+
+### Places to Stay: the wedding discount
+
+Hotel Touring Bologna gives wedding guests a small discount if they mention
+Orlando & Sofia's wedding when booking (agreed with the hotel, November
+2026). A hotel with a `perk` in `content.js` is listed **first and full
+width**, under a "Wedding discount" / "Sconto per gli invitati" label
+(`stay.perkLabel`), with a rust rule down its left edge. Add `perk` to
+another hotel and it joins the top; the rest keep their order. The tile
+still links to the hotel's Joy page, so whether the discount stacks with
+the Joy group rate is the hotel's call, not the site's.
 
 ### The nav is a scroller, not a menu
 

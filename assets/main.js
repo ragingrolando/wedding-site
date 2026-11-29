@@ -434,13 +434,21 @@
 
   /* ======================================================== places to stay */
   function buildStay() {
-    var list = el("ul", { class: "hotels" }, SITE.stay.hotels.map(function (h) {
+    /* Hotels with a perk for wedding guests go first, so the deal is the
+       first thing a guest sees in the list; the rest keep their order. */
+    var hotels = SITE.stay.hotels.filter(function (h) { return h.perk; })
+      .concat(SITE.stay.hotels.filter(function (h) { return !h.perk; }));
+    var list = el("ul", { class: "hotels" }, hotels.map(function (h) {
       /* Prefer the Joy page: that is where the group rate and the
          ORLANDO-SOFIA code live. Maps is only the fallback. */
-      return el("li", {}, [
+      return el("li", { class: h.perk ? "has-perk" : null }, [
         el("a", { href: h.url || mapsUrl(h.name + ", Bologna, Italy"),
                   target: "_blank", rel: "noopener" }, [
-          el("span", { text: h.name }),
+          h.perk ? el("span", { class: "hotel-main" }, [
+            el("span", { class: "perk-tag", text: t(SITE.stay.perkLabel) }),
+            el("span", { class: "hotel-name", text: h.name }),
+            el("span", { class: "perk", text: t(h.perk) })
+          ]) : el("span", { text: h.name }),
           el("span", { class: "km", text: h.km + " km" })
         ])
       ]);

@@ -549,6 +549,15 @@ p+p{margin-top:.85em}
 }
 .hotels a:hover{border-color:var(--verdigris);background:var(--paper)}
 .hotels .km{font-family:var(--util);font-size:13px;color:var(--ink-52);white-space:nowrap}
+/* A hotel with a deal for wedding guests: full width, first in the list,
+   a rust rule down its left edge and a small caps label in the accent. */
+.hotels .has-perk{grid-column:1/-1}
+.hotels .has-perk a{border-left:3px solid var(--portico-deep);padding:16px 20px 17px}
+.hotel-main{display:flex;flex-direction:column;gap:3px}
+.perk-tag{font-family:var(--util);font-size:11px;font-weight:var(--wt-util-strong);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--portico-deep)}
+.hotel-name{font-size:19px;font-weight:var(--wt-body-strong);line-height:1.3}
+.perk{font-size:16px;color:var(--ink-72);line-height:1.45}
 
 /* ---------------------------------------------------------------------- faq */
 /* The Bologna lists share this accordion (.bol-acc); see the Bologna block
@@ -754,7 +763,7 @@ footer p{max-width:none;margin-top:14px;font-family:var(--util);font-size:11px;
 /* Same row, closing When and Where (it closed the Order of Events until that
    section was removed). Smaller than the footer one, but
    the same weight: every dancer and motif on the page sits at .8. */
-.dancer-strip-inline{max-width:640px;margin:clamp(44px,6vw,68px) auto 0;opacity:.8}
+.dancer-strip-inline{max-width:512px;margin:clamp(44px,6vw,68px) auto 0;opacity:.8}
 /* Above the RSVP heading, not under the button. 656px is 20% off the 820 it
    actually rendered at: this rule used to sit ABOVE .dancer-strip with the
    same specificity, so its max-width never applied and the 700px it asked

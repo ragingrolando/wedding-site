@@ -316,7 +316,7 @@ touching this block.** English fits in less and will not show the problem.
 
 ### The photo strip
 
-Sixteen of Orlando and Sofia's photos at the foot of the RSVP section, from
+Fifteen of Orlando and Sofia's photos at the foot of the RSVP section, from
 `SITE.carousel`. That section reads: dancers, heading, deadline, button,
 photos. Each print is a Polaroid: white mount, deeper at the foot, 3px
 corners, soft shadow, turned a few degrees and lapping over the one before
@@ -325,7 +325,7 @@ it. Nothing in it is a link.
 **It is endless in both directions.** `loopStrip()` in `main.js` moves the
 track by transform and wraps its offset into one list's width; the track
 holds the list twice, so at the wrap point the copy sits exactly where the
-original started. It drifts left at 16px/s, drags with a mouse, swipes on
+original started. It drifts left at 28px/s (was 16, sped up on request), drags with a mouse, swipes on
 touch, and a released swipe coasts and slows. It used to be a CSS animation
 plus native scrolling, and native scrolling stops dead at the edges: a guest
 swiping on a phone hit a wall. `.strip` is `overflow:hidden` and
@@ -339,16 +339,18 @@ work while the row is off screen.
 **A print grows to 1.2x on hover, easing out** (`scale` .35s `ease-out`; it was `ease-in`, changed on request because the slow start felt sluggish). It
 uses the separate `scale` property so it stacks on the inline tilt from
 `cellStyle()` rather than replacing it. Only inside `@media (hover:hover)`:
-on a phone a tap would leave a print stuck large. `.strip-track` has 36px
-top and 40px bottom padding to make room for it; less and the enlarged
-print is clipped.
+on a phone a tap would leave a print stuck large. `.strip-track` has 56px
+top and 80px bottom padding so the enlarged print and its shadow fit inside
+`.strip`'s clip; `.strip` takes 20px off its top margin and has -40px
+bottom margin, so the row sits exactly where it did at 36/40. At 40px the
+hover shadow was cut off in a hard line.
 
 **Every tilt, lift and overlap is keyed off the index in the original image
 list** (`cellStyle(i)`), never `nth-child` or `Math.random`, or the two
 halves of the track disagree and the wrap visibly jumps. The three cycles
 are 8, 7 and 5 long, so the pattern repeats only every 280 photos.
 
-The photos are `images/story-1.webp` … `story-16.webp`, 600×600 WebP at
+The photos are `images/story-1.webp` … `story-16.webp` (story-15 deleted on request; the gap in the numbering is deliberate), 600×600 WebP at
 quality 0.8, 20-117KB each, about 0.9MB for all sixteen. Orlando uploads
 1200px JPEGs (5-9MB originals are too big for GitHub's web uploader, so he
 shrinks them in Preview first); Claude crops each square **at a chosen focal

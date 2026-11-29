@@ -285,7 +285,9 @@ h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
   /* Moved by transform from main.js (loopStrip), never scrolled, so it
      loops forever instead of stopping at an edge. pan-y hands vertical
      swipes back to the page; horizontal ones drag the row. */
-  margin:clamp(30px,4.5vw,48px) 0 0;overflow:hidden;
+  /* The negative margins hand back the extra track padding below, so the
+     row sits where it did while the hover shadow has room inside the clip. */
+  margin:calc(clamp(30px,4.5vw,48px) - 20px) 0 -40px;overflow:hidden;
   touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
   /* Narrow fade. The point is that a print is visibly cut off at the edge,
      which says "there is more" far better than a long dissolve does. */
@@ -296,8 +298,10 @@ h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
 .strip-track{
   display:flex;align-items:center;width:max-content;gap:0;
   /* Room for the tilt, the drop shadow and the hover enlargement, which all
-     reach past the box: at 1.2x a print grows about 20px each way. */
-  padding:36px 34px 40px;will-change:transform;
+     reach past the box: at 1.2x a print grows about 20px each way, and its
+     hover shadow reaches about 50px below that. .strip clips at its edge, so
+     anything less and the shadow is cut off in a hard line. */
+  padding:56px 34px 80px;will-change:transform;
 }
 
 /* The print itself: white mount, deeper at the foot the way a Polaroid is,

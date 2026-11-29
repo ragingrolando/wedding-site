@@ -668,7 +668,7 @@
      released swipe coasts and slows. Under prefers-reduced-motion there is
      no drift, but dragging still loops. */
   function loopStrip(box, track) {
-    var SPEED = 16;                  /* drift, px per second */
+    var SPEED = 28;                  /* drift, px per second */
     var still = window.matchMedia &&
                 window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var x = 0, v = 0, period = 0, last = 0;

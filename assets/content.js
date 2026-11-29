@@ -123,7 +123,7 @@ const SITE = {
     images: ["story-1.webp",  "story-2.webp",  "story-3.webp",  "story-4.webp",
              "story-5.webp",  "story-6.webp",  "story-7.webp",  "story-8.webp",
              "story-9.webp",  "story-10.webp", "story-11.webp", "story-12.webp",
-             "story-13.webp", "story-14.webp", "story-15.webp", "story-16.webp"]
+             "story-13.webp", "story-14.webp", "story-16.webp"]
   },
 
   rsvp: {
@@ -441,7 +441,7 @@ const SITE = {
       { name: "Antica Osteria Romagnola",    note: { en: "Traditional osteria, proudly Bolognese, classic local dishes",
                                               it: "Osteria tradizionale, orgogliosamente bolognese, piatti classici del posto" } },
       { name: "Va Mo Là",                    note: { en: "An old library that became a restaurant",
-                                              it: "Una vecchia libreria diventata ristorante" } },
+                                              it: "Una vecchia biblioteca diventata ristorante" } },
       { name: "Berberè",                     note: { en: "Good pizza!",
                                               it: "Ottima pizza!" } },
       { name: "Cremeria Santo Stefano",      note: { en: "Gelato!!",

@@ -13,7 +13,7 @@ decided and why, and what is still open.
 | Couple | Orlando Wethered & Sofia Mutinelli |
 | Date | Saturday 12 June 2027 |
 | Venue | Villa Zarri, Via Ronco 1, 40013 Castel Maggiore BO, Italy |
-| Ceremony | 16:00, guests welcome from 15:30 |
+| Ceremony | 16:00, guests welcome from 15:30; celebrating until 02:00 |
 | Friday drinks | 11 June, 16:00–21:00, central Bologna, **venue TBC** |
 | Languages | English and Italian |
 | Live at | `https://orlando-and-sofia.com` |
@@ -231,7 +231,16 @@ phones, where the 84px floor was left alone because the cards get no wider.
 Tablets (768-820) shift a little, 3.9-4.2 to 3.4 with two cards and 4.5 to
 4.6-5.0 with one, because there the card width is set by the screen, not
 the max-width. The old shape varied there too. Labels sit 8px above their
-values, half the 16px between facts, so each label reads with its value.
+values. Every label after the first has 12px more above it (28px from the
+value before), so each fact reads as its own group; the first gets none
+because it sits under a divider whose spacing matches the others.
+
+**Saturday's time is two lines**, "From 16:00" / "Celebrating until 2am",
+written as one string with `\n`; the `dd` has `white-space:pre-line`. The
+calendar file runs 16:00 to 02:00 on the 13th. Side by side, Friday's
+one-line time leaves a gap under it, because the cards share rows so
+"Where" stays level across the pair. The Order of Events still says
+Carriages 03:00: not changed, pending Orlando.
 
 **The Friday venue is TBC.** `tbc: true` on the event hides the Directions
 link, which would otherwise map-search "Venue TBC". When it is booked: fill in

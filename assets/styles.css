@@ -479,7 +479,12 @@ p+p{margin-top:.85em}
   font-family:var(--util);font-size:11px;font-weight:var(--wt-util-strong);letter-spacing:.16em;
   text-transform:uppercase;color:var(--ink-72);margin-bottom:8px;
 }
-.event-fact dd{font-size:17.5px;line-height:1.45;color:var(--ink)}
+/* Each label after the first gets 12px more above it (28px in all), so
+   every fact reads as its own group: three times the 8px between a label
+   and its value. The first label sits under the divider rule, whose 18px
+   below-gap matches every other divider on the card, so it gets none. */
+.event-fact+.event-fact dt{margin-top:12px}
+.event-fact dd{font-size:17.5px;line-height:1.45;color:var(--ink);white-space:pre-line}
 .event-fact dd strong{display:block;font-weight:var(--wt-body-strong)}
 .event-fact dd span{display:block}
 .event-foot{display:flex;flex-direction:column;gap:16px}

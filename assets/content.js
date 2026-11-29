@@ -177,14 +177,16 @@ const SITE = {
         weekday: { en: "Saturday",               it: "Sabato" },
         date:    { en: "12 June 2027",           it: "12 Giugno 2027" },
         name:    { en: "Ceremony and Reception", it: "Cerimonia e ricevimento" },
-        time:    { en: "From 15:30", it: "Dalle 15:30" },
+        /* Two lines: \n becomes a line break (white-space:pre-line on the dd). */
+        time:    { en: "From 16:00\nCelebrating until 2am",
+                   it: "Dalle 16:00\nSi festeggia fino alle 2:00" },
         venue:   "Villa Zarri",
         address: { en: "Via Ronco, 1, 40013 Castel Maggiore BO, Italy",
                    it: "Via Ronco, 1, 40013 Castel Maggiore BO, Italia" },
         dress:   { en: "Summer Chic & Colourful", it: "Chic Estivo & Colorato" },
-        /* The end time is off the card on purpose. The calendar file still
-           runs to 23:30 so the .ics blocks out the whole evening. */
-        cal: { start: "2027-06-12T15:30:00", end: "2027-06-12T23:30:00" }
+        /* The calendar file runs 16:00 to 02:00 the next morning, matching
+           the card. */
+        cal: { start: "2027-06-12T16:00:00", end: "2027-06-13T02:00:00" }
       }
     ]
   },

@@ -286,7 +286,7 @@ The tile still links to the hotel's Joy page.
 
 - **A dancer after "Dancing is indoors."** in the Q&A. Any FAQ item can take
   `icon: "file.png"`; `buildFaq` appends it inline to the answer's last
-  paragraph (`.inline-dancer`, 1.5em high, so it scales with the text).
+  paragraph (`.inline-dancer`, 2.4em high, so it scales with the text).
 - **Uber is a taxi app chip** beside BTaxi and IT Taxi, added on request.
   The Q&A already says only Uber Black runs in Bologna and costs more.
 

@@ -958,17 +958,22 @@
     root.appendChild(buildHeader());
     root.appendChild(buildHero());
     var band = 0;
-    SITE.nav.forEach(function (n) {
-      var b = builders[n.id];
-      if (!b) return;
-      var sec = b();
+    function place(sec) {
       /* Alternating grounds. The arch run is drawn at each change of ground,
          so the page reads as passing in and out of the colonnade. */
       if (band % 2) sec.classList.add("alt");
       band++;
       root.appendChild(sec);
-    });
-    root.appendChild(buildRsvp());
+    }
+    function navSections(after) {
+      SITE.nav.forEach(function (n) {
+        var b = builders[n.id];
+        if (b && !!n.afterRsvp === after) place(b());
+      });
+    }
+    navSections(false);
+    place(buildRsvp());
+    navSections(true);
     root.appendChild(buildFooter());
 
     wireObservers();

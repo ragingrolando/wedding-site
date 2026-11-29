@@ -290,6 +290,16 @@ The tile still links to the hotel's Joy page.
 - **Uber is a taxi app chip** beside BTaxi and IT Taxi, added on request.
   The Q&A already says only Uber Black runs in Bologna and costs more.
 
+### The Q&A comes last
+
+Moved below the RSVP section and its photo strip on request (November
+2026), so the page ends: Bologna, RSVP, photos, Q&A, footer. Its nav entry
+carries `afterRsvp: true` and sits last in `SITE.nav`, so the nav link order
+still matches the page. `render()` places nav sections, then RSVP, then any
+`afterRsvp` sections, alternating `.alt` across all of them, so an arch run
+now marks RSVP to Q&A. Neighbours by tone: RSVP (1) to Q&A (3), the
+tightest pair at dE 3.08, which existed before as Stay/Q&A.
+
 ### The nav is a scroller, not a menu
 
 There is no burger. The nav is a flex row with `overflow-x:auto` and a mask

@@ -141,9 +141,10 @@ const SITE = {
     { id: "dress",     label: { en: "Dress Code",   it: "Dress Code" } },
     { id: "transport", label: { en: "Transport",    it: "Trasporti" } },
     { id: "stay",      label: { en: "Stay",         it: "Dormire" } },
-    { id: "faq",       label: { en: "Q & A",        it: "Q & A" } },
     { id: "gifts",     label: { en: "Gifts",        it: "Regali" } },
-    { id: "bologna",   label: { en: "Bologna",      it: "Bologna" } }
+    { id: "bologna",   label: { en: "Bologna",      it: "Bologna" } },
+    /* afterRsvp: rendered below the RSVP section and its photo strip. */
+    { id: "faq",       label: { en: "Q & A",        it: "Q & A" }, afterRsvp: true }
   ],
 
   /* --------------------------------------------------------- when and where */

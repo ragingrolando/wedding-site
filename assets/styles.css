@@ -929,3 +929,5 @@ footer p{max-width:none;margin-top:14px;font-family:var(--util);font-size:11px;
   .bank dd{margin:0 0 14px}
   .bank dd:last-child{margin-bottom:0}
 }
+
+.inline-dancer{display:inline-block;height:1.5em;width:auto;vertical-align:-.35em;margin-left:2px}

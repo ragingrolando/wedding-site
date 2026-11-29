@@ -471,6 +471,13 @@
   function buildFaq() {
     var items = SITE.faq.items.map(function (f) {
       var body = paras(f.a);
+      /* A small dancer after the answer's last sentence ("Dancing is
+         indoors"). Inline, so it sits on the text line and wraps with it. */
+      if (f.icon && body.length) {
+        var last = body[body.length - 1];
+        last.appendChild(document.createTextNode("\u00a0"));
+        last.appendChild(art(f.icon, "inline-dancer"));
+      }
       if (f.link) {
         body.push(el("p", {}, [
           el("a", { class: "inline-link", href: SITE.rsvp.joyUrl,

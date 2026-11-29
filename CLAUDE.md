@@ -282,6 +282,14 @@ another hotel and it joins the top; the rest keep their order. The tile
 still links to the hotel's Joy page, so whether the discount stacks with
 the Joy group rate is the hotel's call, not the site's.
 
+### Small touches
+
+- **A dancer after "Dancing is indoors."** in the Q&A. Any FAQ item can take
+  `icon: "file.png"`; `buildFaq` appends it inline to the answer's last
+  paragraph (`.inline-dancer`, 1.5em high, so it scales with the text).
+- **Uber is a taxi app chip** beside BTaxi and IT Taxi, added on request.
+  The Q&A already says only Uber Black runs in Bologna and costs more.
+
 ### The nav is a scroller, not a menu
 
 There is no burger. The nav is a flex row with `overflow-x:auto` and a mask

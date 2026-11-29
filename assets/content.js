@@ -225,7 +225,8 @@ const SITE = {
         ],
         apps: [
           { name: "BTaxi",   url: "https://www.cotabo.it/clienti/servizi/btaxi/" },
-          { name: "IT Taxi", url: "https://ittaxi.it/" }
+          { name: "IT Taxi", url: "https://ittaxi.it/" },
+          { name: "Uber",    url: "https://www.uber.com/it/en/" }
         ]
       }
     ]
@@ -293,7 +294,8 @@ const SITE = {
       {
         q: { en: "Is the wedding indoors or outdoors?", it: "L'evento sarà all'interno o all'esterno?" },
         a: { en: ["Our ceremony, reception and dinner will be outdoors. Should it rain, we have a plan B to be inside. Dancing is indoors."],
-             it: ["Cerimonia, aperitivo e cena saranno all'aperto. Il piano B è all'interno qualora piovesse. Le danze saranno al chiuso."] }
+             it: ["Cerimonia, aperitivo e cena saranno all'aperto. Il piano B è all'interno qualora piovesse. Le danze saranno al chiuso."] },
+        icon: "dancing-kick.png"
       },
       {
         q: { en: "How do I get to and from the venue?", it: "Come raggiungere la location e come rientrare dopo l’evento?" },

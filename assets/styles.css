@@ -282,24 +282,23 @@ h1,h2,h3,.brand,.tl-name,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
    is a link. Hovering, focusing or dragging stops the drift, and it never
    starts at all for a reader who asked for less motion. */
 .strip{
-  margin:clamp(30px,4.5vw,48px) 0 0;overflow-x:auto;overflow-y:hidden;
-  scrollbar-width:none;-ms-overflow-style:none;cursor:grab;
+  /* Moved by transform from main.js (loopStrip), never scrolled, so it
+     loops forever instead of stopping at an edge. pan-y hands vertical
+     swipes back to the page; horizontal ones drag the row. */
+  margin:clamp(30px,4.5vw,48px) 0 0;overflow:hidden;
+  touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
   /* Narrow fade. The point is that a print is visibly cut off at the edge,
      which says "there is more" far better than a long dissolve does. */
   -webkit-mask-image:linear-gradient(to right,transparent,#000 3.5%,#000 96.5%,transparent);
           mask-image:linear-gradient(to right,transparent,#000 3.5%,#000 96.5%,transparent);
 }
-.strip::-webkit-scrollbar{display:none}
 .strip.dragging{cursor:grabbing}
 .strip-track{
   display:flex;align-items:center;width:max-content;gap:0;
-  /* Room for the tilt and the drop shadow, which both reach past the box. */
-  padding:26px 34px 30px;
-  animation:stripDrift 72s linear infinite;
+  /* Room for the tilt, the drop shadow and the hover enlargement, which all
+     reach past the box: at 1.2x a print grows about 20px each way. */
+  padding:36px 34px 40px;will-change:transform;
 }
-.strip:hover .strip-track,
-.strip:focus-within .strip-track,
-.strip.dragging .strip-track{animation-play-state:paused}
 
 /* The print itself: white mount, deeper at the foot the way a Polaroid is,
    3px corners, and a shadow soft enough to sit on paper rather than float. */
@@ -307,9 +306,17 @@ h1,h2,h3,.brand,.tl-name,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
   flex:0 0 auto;position:relative;
   background:#fdfcf8;padding:9px 9px 30px;border-radius:3px;
   box-shadow:0 1px 2px rgba(29,51,32,.10), 0 6px 16px rgba(29,51,32,.10);
-  transition:transform .25s ease, box-shadow .25s ease;
 }
-.strip-cell:hover{box-shadow:0 2px 4px rgba(29,51,32,.12), 0 12px 26px rgba(29,51,32,.14)}
+/* Enlarges on hover, easing in. `scale` is its own property, so it stacks on
+   the inline tilt and lift from cellStyle() instead of replacing them. Only
+   where there is a real hover: on a phone a tap would leave it stuck large.
+   z-index !important because cellStyle() sets one inline. */
+@media (hover:hover){
+  .strip-cell{transition:scale .35s ease-in, box-shadow .35s ease-in}
+  .strip-cell:hover{scale:1.2;z-index:40!important;
+    box-shadow:0 3px 6px rgba(29,51,32,.14), 0 16px 34px rgba(29,51,32,.18)}
+  .strip.dragging .strip-cell:hover{scale:1}
+}
 .strip-img{
   display:block;width:clamp(112px,13.5vw,152px);aspect-ratio:1/1;object-fit:cover;
   border-radius:1px;background:var(--card);
@@ -317,9 +324,8 @@ h1,h2,h3,.brand,.tl-name,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
      Pointer events pass through to .strip so the row still drags. */
   pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
 }
-@keyframes stripDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Reduced motion: main.js stops the drift; here the hover grows instantly. */
 @media (prefers-reduced-motion:reduce){
-  .strip-track{animation:none}
   .strip-cell{transition:none}
 }
 @media (max-width:560px){

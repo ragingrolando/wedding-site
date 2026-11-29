@@ -642,7 +642,7 @@
         strip.parentNode.removeChild(strip);
       }
     }, 4000);
-    dragScroll(strip);
+    loopStrip(strip, track);
     return strip;
   }
 
@@ -652,32 +652,85 @@
      repeat until well past the number of photos anyone will use. */
   function cellStyle(i) {
     var turn = [-3.4, 2.2, -1.4, 3.1, -2.3, 1.5, -2.9, 2.7];
-    var lift = [4, -3, 6, -5, 2, -6, 5, -2];
-    var lap  = [26, 18, 30, 20, 28, 16, 24, 22];
+    var lift = [4, -3, 6, -5, 2, -6, 5];
+    var lap  = [26, 18, 30, 20, 24];
     return "transform:rotate(" + turn[i % turn.length] + "deg)" +
            " translateY(" + lift[i % lift.length] + "px);" +
            "margin-left:-" + lap[i % lap.length] + "px;" +
            "z-index:" + (10 + (i % 3));
   }
 
-  /* Click-drag on a desktop. Touch already scrolls the container itself. */
-  function dragScroll(box) {
-    var down = false, startX = 0, startLeft = 0;
+  /* An endless row, in both directions. The track holds the list twice and
+     its offset x is wrapped into one list's width, so whatever moves it, the
+     drift, a mouse drag or a finger swipe, the row never reaches an end:
+     at -period the copy sits exactly where the original started.
+
+     Native scrolling cannot do this (it stops at the edges), so the row is
+     moved by transform alone and the strip itself does not scroll.
+     touch-action:pan-y in the CSS leaves vertical swipes to the page.
+
+     The drift pauses while a mouse is over the row, so the photo being
+     looked at (and enlarged) does not slide away, and while dragging. A
+     released swipe coasts and slows. Under prefers-reduced-motion there is
+     no drift, but dragging still loops. */
+  function loopStrip(box, track) {
+    var SPEED = 16;                  /* drift, px per second */
+    var still = window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var x = 0, v = 0, period = 0, last = 0;
+    var down = false, hover = false, seen = true, lastX = 0, lastT = 0;
+
+    function measure() {
+      var cells = track.children, n = cells.length / 2;
+      period = n >= 1 && cells[n] ? cells[n].offsetLeft - cells[0].offsetLeft : 0;
+    }
+    function draw() {
+      if (period > 0) { x = x % period; if (x > 0) x -= period; }
+      track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+    }
+    function frame(t) {
+      var dt = last ? Math.min(t - last, 64) : 0;
+      last = t;
+      if (!down && seen) {
+        if (Math.abs(v) > 0.005) { x += v * dt; v *= Math.pow(0.004, dt / 1000); }
+        else if (!hover && !still) { v = 0; x -= SPEED * dt / 1000; }
+        draw();
+      }
+      window.requestAnimationFrame(frame);
+    }
+
     box.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "touch") return;
-      down = true; startX = e.clientX; startLeft = box.scrollLeft;
+      if (e.button) return;
+      down = true; v = 0; lastX = e.clientX; lastT = e.timeStamp;
       box.classList.add("dragging");
+      try { box.setPointerCapture(e.pointerId); } catch (err) {}
     });
     box.addEventListener("pointermove", function (e) {
       if (!down) return;
-      e.preventDefault();
-      box.scrollLeft = startLeft - (e.clientX - startX);
+      var dx = e.clientX - lastX, dt = Math.max(e.timeStamp - lastT, 1);
+      x += dx; v = dx / dt;           /* px per ms, for the coast */
+      lastX = e.clientX; lastT = e.timeStamp;
+      draw();
     });
-    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
-      box.addEventListener(ev, function () {
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      box.addEventListener(ev, function (e) {
+        if (!down) return;
         down = false; box.classList.remove("dragging");
+        if (ev === "pointercancel" || e.timeStamp - lastT > 80) v = 0;
       });
     });
+    box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hover = false; });
+
+    /* Nothing to do while the row is off screen. */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; last = 0; })
+        .observe(box);
+    }
+    /* Widths change as photos load and as the window resizes. */
+    track.addEventListener("load", measure, true);
+    window.addEventListener("resize", measure);
+    window.requestAnimationFrame(function () { measure(); window.requestAnimationFrame(frame); });
   }
 
   /* ================================================================== rsvp */

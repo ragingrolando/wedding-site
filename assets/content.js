@@ -112,16 +112,18 @@ const SITE = {
      The form refuses to submit while endpoint is empty, so no reply can
      ever be silently lost.                                                  */
   /* --------------------------------------------------------------- carousel
-     A strip of squares at the foot of the RSVP section. Auto-scrolls, drags
-     and swipes, and nothing is clickable. Drop your own photos in over these
-     files, keeping the names, and nothing else needs changing. Square crops:
-     anything else is centre-cropped by CSS. A missing file drops out of the
+     A strip of squares at the foot of the RSVP section. Drifts, drags and
+     swipes endlessly in both directions, and nothing is clickable. Crop new
+     photos square BEFORE adding them (around 600x600 WebP): the CSS only
+     centre-crops and does not know where the faces are. A missing file drops out of the
      strip; an empty list removes the strip altogether. Move the
      buildStrip(SITE.carousel) call in main.js to put it somewhere else. */
   carousel: {
     alt:    { en: "Orlando and Sofia", it: "Orlando e Sofia" },
-    images: ["story-1.webp", "story-2.webp", "story-3.webp", "story-4.webp",
-             "story-5.webp", "story-6.webp", "story-7.webp", "story-8.webp"]
+    images: ["story-1.webp",  "story-2.webp",  "story-3.webp",  "story-4.webp",
+             "story-5.webp",  "story-6.webp",  "story-7.webp",  "story-8.webp",
+             "story-9.webp",  "story-10.webp", "story-11.webp", "story-12.webp",
+             "story-13.webp", "story-14.webp", "story-15.webp", "story-16.webp"]
   },
 
   rsvp: {

@@ -273,38 +273,53 @@ touching this block.** English fits in less and will not show the problem.
 
 ### The photo strip
 
-Six prints at the foot of the RSVP section, from `SITE.carousel`. That
-section reads: dancers, heading, deadline, button, photos. Each print is a
-Polaroid: white mount, deeper at the foot, 3px corners, soft shadow, turned a
-few degrees and lapping over the one before it. It drifts left on its own,
-drags with a mouse and swipes on touch, and nothing in it is a link. It
-pauses on hover, focus and drag, and never animates under
-`prefers-reduced-motion`.
+Sixteen of Orlando and Sofia's photos at the foot of the RSVP section, from
+`SITE.carousel`. That section reads: dancers, heading, deadline, button,
+photos. Each print is a Polaroid: white mount, deeper at the foot, 3px
+corners, soft shadow, turned a few degrees and lapping over the one before
+it. Nothing in it is a link.
+
+**It is endless in both directions.** `loopStrip()` in `main.js` moves the
+track by transform and wraps its offset into one list's width; the track
+holds the list twice, so at the wrap point the copy sits exactly where the
+original started. It drifts left at 16px/s, drags with a mouse, swipes on
+touch, and a released swipe coasts and slows. It used to be a CSS animation
+plus native scrolling, and native scrolling stops dead at the edges: a guest
+swiping on a phone hit a wall. `.strip` is `overflow:hidden` and
+`touch-action:pan-y`, so vertical swipes still scroll the page. Measured:
+ten full-width drags each way and eight swipes never showed a blank edge.
+
+The drift pauses while a mouse is over the row and while dragging, and
+never runs under `prefers-reduced-motion` (dragging still loops). It does no
+work while the row is off screen.
+
+**A print grows to 1.2x on hover, easing in** (`scale` .35s `ease-in`). It
+uses the separate `scale` property so it stacks on the inline tilt from
+`cellStyle()` rather than replacing it. Only inside `@media (hover:hover)`:
+on a phone a tap would leave a print stuck large. `.strip-track` has 36px
+top and 40px bottom padding to make room for it; less and the enlarged
+print is clipped.
 
 **Every tilt, lift and overlap is keyed off the index in the original image
-list** (`cellStyle(i)` in `main.js`), not off the position in the rendered
-track. The track holds the list twice and the keyframe travels exactly
-`-50%`, so print *i* of the copy lands exactly where print *i* of the
-original was. Key off anything else, `nth-child` or `Math.random` included,
-and the two halves disagree and the loop visibly jumps once per cycle.
+list** (`cellStyle(i)`), never `nth-child` or `Math.random`, or the two
+halves of the track disagree and the wrap visibly jumps. The three cycles
+are 8, 7 and 5 long, so the pattern repeats only every 280 photos.
 
-The photos are Orlando and Sofia's own: `images/story-1.webp` …
-`story-8.webp`, 600×600 WebP at quality 0.8, 20-117KB each, 442KB for all
-eight. They came from 1200px JPEGs he uploaded (the 5-9MB originals were too
-big for GitHub's web uploader). Each was square-cropped at a chosen focal
-point, not the centre, so nobody loses a head: story-2 is cropped high to
-keep the flower crown, story-3 and story-7 right to keep him in frame. **To
-swap one, crop it square yourself before it goes in**, because the CSS
-centre-crop does not know where the faces are. `cellStyle(i)` has exactly
-eight tilts; a ninth photo would repeat the first one's.
+The photos are `images/story-1.webp` … `story-16.webp`, 600×600 WebP at
+quality 0.8, 20-117KB each, about 0.9MB for all sixteen. Orlando uploads
+1200px JPEGs (5-9MB originals are too big for GitHub's web uploader, so he
+shrinks them in Preview first); Claude crops each square **at a chosen focal
+point, not the centre**, so nobody loses a head, converts it, and deletes the
+uploaded JPEG. Uploads arrive named after his own folder (story-2.jpeg and
+so on), which clash with the WebP numbering: **look at an upload before
+assuming it replaces the same-numbered photo.** In the second batch none
+did; they became 9-16.
 
 A missing file drops out; if every file is missing the strip removes itself
 after four seconds rather than leaving an empty band.
 
-`buildStrip` and `dragScroll` live at their own scope, not inside a section
-builder, so the strip can be called from anywhere. Move the
-`buildStrip(SITE.carousel)` call to relocate it. It has already been in the
-Bologna section and under the Gift List; it is in RSVP now.
+`buildStrip` and `loopStrip` live at their own scope, not inside a section
+builder. Move the `buildStrip(SITE.carousel)` call to relocate the strip.
 
 **`.dancer-strip-rsvp` was dead for the life of the file.** It sat above
 `.dancer-strip` with the same specificity, so the base rule won and the RSVP

@@ -307,12 +307,12 @@ h1,h2,h3,.brand,.tl-name,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
   background:#fdfcf8;padding:9px 9px 30px;border-radius:3px;
   box-shadow:0 1px 2px rgba(29,51,32,.10), 0 6px 16px rgba(29,51,32,.10);
 }
-/* Enlarges on hover, easing in. `scale` is its own property, so it stacks on
+/* Enlarges on hover, easing out (fast start, gentle finish; ease-in felt sluggish). `scale` is its own property, so it stacks on
    the inline tilt and lift from cellStyle() instead of replacing them. Only
    where there is a real hover: on a phone a tap would leave it stuck large.
    z-index !important because cellStyle() sets one inline. */
 @media (hover:hover){
-  .strip-cell{transition:scale .35s ease-in, box-shadow .35s ease-in}
+  .strip-cell{transition:scale .35s ease-out, box-shadow .35s ease-out}
   .strip-cell:hover{scale:1.2;z-index:40!important;
     box-shadow:0 3px 6px rgba(29,51,32,.14), 0 16px 34px rgba(29,51,32,.18)}
   .strip.dragging .strip-cell:hover{scale:1}

@@ -293,7 +293,7 @@ The drift pauses while a mouse is over the row and while dragging, and
 never runs under `prefers-reduced-motion` (dragging still loops). It does no
 work while the row is off screen.
 
-**A print grows to 1.2x on hover, easing in** (`scale` .35s `ease-in`). It
+**A print grows to 1.2x on hover, easing out** (`scale` .35s `ease-out`; it was `ease-in`, changed on request because the slow start felt sluggish). It
 uses the separate `scale` property so it stacks on the inline tilt from
 `cellStyle()` rather than replacing it. Only inside `@media (hover:hover)`:
 on a phone a tap would leave a print stuck large. `.strip-track` has 36px

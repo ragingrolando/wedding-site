@@ -288,11 +288,18 @@ track. The track holds the list twice and the keyframe travels exactly
 original was. Key off anything else, `nth-child` or `Math.random` included,
 and the two halves disagree and the loop visibly jumps once per cycle.
 
-`images/story-1.png` … `story-6.png` are placeholders: flat squares in the
-page palette. **Overwrite the files, keep the names**, and nothing else needs
-touching. Square crops are best; anything else is centre-cropped by
-`object-fit`. A missing file drops out; if every file is missing the strip
-removes itself after four seconds rather than leaving an empty band.
+The photos are Orlando and Sofia's own: `images/story-1.webp` …
+`story-8.webp`, 600×600 WebP at quality 0.8, 20-117KB each, 442KB for all
+eight. They came from 1200px JPEGs he uploaded (the 5-9MB originals were too
+big for GitHub's web uploader). Each was square-cropped at a chosen focal
+point, not the centre, so nobody loses a head: story-2 is cropped high to
+keep the flower crown, story-3 and story-7 right to keep him in frame. **To
+swap one, crop it square yourself before it goes in**, because the CSS
+centre-crop does not know where the faces are. `cellStyle(i)` has exactly
+eight tilts; a ninth photo would repeat the first one's.
+
+A missing file drops out; if every file is missing the strip removes itself
+after four seconds rather than leaving an empty band.
 
 `buildStrip` and `dragScroll` live at their own scope, not inside a section
 builder, so the strip can be called from anywhere. Move the

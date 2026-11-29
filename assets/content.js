@@ -120,8 +120,8 @@ const SITE = {
      buildStrip(SITE.carousel) call in main.js to put it somewhere else. */
   carousel: {
     alt:    { en: "Orlando and Sofia", it: "Orlando e Sofia" },
-    images: ["story-1.png", "story-2.png", "story-3.png",
-             "story-4.png", "story-5.png", "story-6.png"]
+    images: ["story-1.webp", "story-2.webp", "story-3.webp", "story-4.webp",
+             "story-5.webp", "story-6.webp", "story-7.webp", "story-8.webp"]
   },
 
   rsvp: {

@@ -327,12 +327,12 @@ const SITE = {
     title: { en: "Gift List", it: "Regali" },
     body: {
       en: [
-        "Having you with us on the day is a gift in itself and we don't expect any additional contributions. We appreciate the efforts and resources you are investing to celebrate in Bologna.",
-        "However, if you still feel like this is not enough and wish to contribute to our honeymoon, our details are as follows:"
+        "Having you with us on the day is a gift in itself and we don't expect anything else. We appreciate you coming to celebrate our day in Bologna.",
+        "However, if you still feel like this is not enough and wish to contribute to our honeymoon, our details are as follows (we greatly appreciate it):"
       ],
       it: [
-        "Avervi con noi in questa giornata è il regalo di per sé e non ci aspettiamo altro. Apprezziamo lo sforzo e le risorse impiegate per festeggiarci a Bologna.",
-        "Se però pensate che questo non sia abbastanza davvero e desiderate contribuire al nostro viaggio di nozze, qui sotto trovate i nostri riferimenti:"
+        "Avervi con noi in questa giornata è il regalo di per sé e non ci aspettiamo altro. Vi ringraziamo di venire a festeggiare il nostro giorno a Bologna.",
+        "Se però pensate che questo non sia abbastanza davvero e desiderate contribuire al nostro viaggio di nozze, qui sotto trovate i nostri riferimenti (ve ne siamo davvero grati):"
       ]
     },
     /* Heading on the bank card. Delete the key to drop it. */

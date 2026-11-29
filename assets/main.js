@@ -387,26 +387,9 @@
     });
     return section("when", [
       sectionHead(SITE.when.title),
-      el("div", { class: "events" + (cards.length < 2 ? " events-solo" : "") }, cards)
-    ]);
-  }
-
-  /* ======================================================= order of events */
-  function buildOrder() {
-    var items = SITE.order.items.map(function (i) {
-      return el("div", { class: "tl-item" }, [
-        el("div", { class: "tl-time", text: i.time }),
-        el("div", { class: "tl-body" }, [
-          el("p", { class: "tl-name", text: t(i.name) }),
-          el("p", { class: "tl-note", text: t(i.note) })
-        ])
-      ]);
-    });
-    return section("order", [
-      sectionHead(SITE.order.title, SITE.order.subtitle),
-      el("div", { class: "timeline" }, items),
-      /* The row closes the running order the way it closes the page: the
-         03:00 carriages line lands on a floor of dancers. */
+      el("div", { class: "events" + (cards.length < 2 ? " events-solo" : "") }, cards),
+      /* The dancer row closes the section. It used to close the Order of
+         Events, which was removed on request; the row was kept. */
       art(SITE.dancerStrip, "dancer-strip dancer-strip-inline")
     ]);
   }
@@ -957,7 +940,7 @@
     }
 
     var builders = {
-      when: buildWhen, order: buildOrder, dress: buildDress, transport: buildTransport,
+      when: buildWhen, dress: buildDress, transport: buildTransport,
       stay: buildStay, faq: buildFaq, gifts: buildGifts, bologna: buildBologna
     };
 

@@ -134,7 +134,7 @@ a{color:inherit}
 
 /* Fraunces carries the personality: old-style, soft, deliberately wonky,
    which is the closest type gets to the painting's hand-drawn line. */
-h1,h2,h3,.brand,.tl-name,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
+h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
   font-family:var(--display);font-weight:var(--wt-display);
   font-variation-settings:"SOFT" 40,"WONK" 1;
   letter-spacing:-.005em;
@@ -362,7 +362,6 @@ body,section,.gate{
     url("../images/concrete-wall.webp");
 }
 #when{--band:var(--tone-1)}
-#order{--band:var(--tone-3)}
 #dress{--band:var(--tone-2)}
 #transport{--band:var(--tone-4)}
 #stay{--band:var(--tone-1)}
@@ -524,24 +523,6 @@ p+p{margin-top:.85em}
 }
 .event-acts .btn:hover,.event-acts .btn:focus-visible{
   background:none;color:var(--ink);border-bottom-color:var(--verdigris)}
-
-/* ------------------------------------------------------------------ timeline */
-.timeline{max-width:680px;margin:0 auto;position:relative}
-.timeline::before{content:"";position:absolute;left:120px;top:14px;bottom:14px;
-  width:1px;background:var(--line)}
-/* 100px fits a range like 16:00–17:00 on one line. Phones keep 52px and
-   let a range break after the dash. */
-.tl-item{position:relative;display:grid;grid-template-columns:100px 1fr;gap:40px;padding:0 0 36px}
-.tl-item:last-child{padding-bottom:0}
-.tl-time{font-family:var(--util);font-size:14px;font-weight:var(--wt-util-strong);letter-spacing:.02em;
-  text-align:right;padding-top:5px;color:var(--verdigris)}
-.tl-body{position:relative}
-/* The dot is 12px across including its border, so its left offset is
-   (rule x) - 6 - (where the body column starts). Off by two before. */
-.tl-body::before{content:"";position:absolute;left:-26px;top:11px;width:9px;height:9px;
-  border-radius:50%;background:rgb(var(--band));border:1.5px solid var(--portico)}
-.tl-name{font-size:23px;line-height:1.2}
-.tl-note{font-size:16.5px;color:var(--ink-72);margin-top:2px}
 
 /* ---------------------------------------------------------------- transport */
 .cols{display:grid;gap:clamp(28px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
@@ -770,7 +751,8 @@ footer p{max-width:none;margin-top:14px;font-family:var(--util);font-size:11px;
 
 .dancer-strip{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 34px;
   mix-blend-mode:multiply;opacity:.8}
-/* Same row, closing the running order. Smaller than the footer one, but
+/* Same row, closing When and Where (it closed the Order of Events until that
+   section was removed). Smaller than the footer one, but
    the same weight: every dancer and motif on the page sits at .8. */
 .dancer-strip-inline{max-width:640px;margin:clamp(44px,6vw,68px) auto 0;opacity:.8}
 /* Above the RSVP heading, not under the button. 656px is 20% off the 820 it
@@ -903,13 +885,6 @@ footer p{max-width:none;margin-top:14px;font-family:var(--util);font-size:11px;
 @media (max-width:560px){
   body{font-size:17px}
   .row{grid-template-columns:1fr}
-  /* 13px "16:00" is ~39px, right-aligned in a 52px column, so it ends at 52.
-     The rule ran at 56 and the dot straddled it from 52 to 64: straight
-     through the last digit. Rule to 68, body to 84, everything clears. */
-  .timeline::before{left:68px}
-  .tl-item{grid-template-columns:52px 1fr;gap:32px}
-  .tl-time{font-size:13px}
-  .tl-body::before{left:-22px}
   .hero-meta span{display:block;padding:4px 0}
   .hero-meta span+span{border-left:0}
   .topbar-inner{gap:10px}

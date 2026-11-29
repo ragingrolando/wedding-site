@@ -239,8 +239,12 @@ because it sits under a divider whose spacing matches the others.
 written as one string with `\n`; the `dd` has `white-space:pre-line`. The
 calendar file runs 16:00 to 02:00 on the 13th. Side by side, Friday's
 one-line time leaves a gap under it, because the cards share rows so
-"Where" stays level across the pair. The Order of Events still says
-Carriages 03:00: not changed, pending Orlando.
+"Where" stays level across the pair.
+
+**The dancer row closes the section** (`dancer-strip-inline`). It used to
+close the Order of Events; that whole section (timeline, nav link
+"Schedule", its content and CSS) was removed on request in November 2026,
+and the row moved here. Recover it from `69c1a7b` if it is ever wanted.
 
 **The Friday venue is TBC.** `tbc: true` on the event hides the Directions
 link, which would otherwise map-search "Venue TBC". When it is booked: fill in
@@ -345,7 +349,7 @@ Not nine. They are the colour UNDER the wall texture, not what you see.
 ```
 --tone-1:255 255 255  palest   when, stay, rsvp
 --tone-2:253 248 235  apricot  dress, gifts
---tone-3:247 244 244  sand     order, faq
+--tone-3:247 244 244  sand     faq
 --tone-4:249 237 228  clay     transport, bologna
 ```
 
@@ -371,8 +375,8 @@ still lands exactly on every change of ground.
 | tone 4 | (246,225,208) | (241,205,176) | 5.22 |
 
 Section boundaries measure dE 3.08 to 7.46. The tightest pair is tone 1 and
-tone 3 (When/Order, Stay/Q&A), because tone 1 is already white and cannot go
-lighter. To separate them further, deepen tone 3, never lift tone 1.
+tone 3 (Stay/Q&A; When/Order was the other until the Order of Events was
+removed), because tone 1 is already white and cannot go lighter. To separate them further, deepen tone 3, never lift tone 1.
 
 #### Why four and not nine
 
@@ -415,7 +419,7 @@ body,section,.gate{
     linear-gradient(rgb(var(--band) / var(--wall-fade)),rgb(var(--band) / var(--wall-fade))),
     url("../images/concrete-wall.webp");
 }
-#order  { --band:var(--tone-3) }   /* and so on, see The section grounds */
+#faq    { --band:var(--tone-3) }   /* and so on, see The section grounds */
 ```
 
 **`--wall-fade` is the strength knob.** It lays a veil of the section's own

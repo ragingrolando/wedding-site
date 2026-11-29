@@ -138,7 +138,6 @@ const SITE = {
      Each id must match a section id below. Reorder or delete freely.        */
   nav: [
     { id: "when",      label: { en: "When & Where", it: "Quando e Dove" } },
-    { id: "order",     label: { en: "Schedule",     it: "Programma" } },
     { id: "dress",     label: { en: "Dress Code",   it: "Dress Code" } },
     { id: "transport", label: { en: "Transport",    it: "Trasporti" } },
     { id: "stay",      label: { en: "Stay",         it: "Dormire" } },
@@ -188,37 +187,6 @@ const SITE = {
            the card. */
         cal: { start: "2027-06-12T16:00:00", end: "2027-06-13T02:00:00" }
       }
-    ]
-  },
-
-  /* --------------------------------------------------------- order of events
-     Joy wrote the event names in English only. Where an Italian line
-     existed under one, it is kept below.                                   */
-  order: {
-    title:    { en: "Order of Events", it: "Programma della giornata" },
-    subtitle: { en: "Saturday, 12 June 2027 · Villa Zarri",
-                it: "Sabato 12 Giugno 2027 · Villa Zarri" },
-    items: [
-      { time: "15:30", name: { en: "Arrival", it: "Arrivo" },
-        note: { en: "Guests are welcome from 15:30.",
-                it: "Gli ospiti sono benvenuti dalle 15:30." } },
-      { time: "16:00–17:00", name: { en: "Ceremony", it: "Cerimonia" },
-        note: { en: "The bit where we say “sì”.",
-                it: "Quando diciamo “sì”." } },
-      { time: "17:00", name: { en: "Aperitivo", it: "Aperitivo" },
-        note: { en: "Aperol, nibbles and “ciao” to the newly married couple.",
-                it: "Aperol, stuzzichini e chiacchiere con gli sposi." } },
-      { time: "19:30", name: { en: "Dinner", it: "Cena" },
-        note: { en: "La cena is served!", it: "La cena è servita!" } },
-      { time: "21:00", name: { en: "Dance Floor", it: "Pista da ballo" },
-        /* English in both. The line does not survive translation. */
-        note: { en: "Dance to the moon and back!",
-                it: "Dance to the moon and back!" } },
-      { time: "00:00", name: { en: "Late Night Snacks", it: "Spuntino di mezzanotte" },
-        note: { en: "A little something to fuel more dancing before saying good night.",
-                it: "Uno spuntino per ricaricare le danze prima della buonanotte." } },
-      { time: "03:00", name: { en: "Carriages", it: "Si torna a casa" },
-        note: { en: "Sweet dreams", it: "Sogni d'oro" } }
     ]
   },
 

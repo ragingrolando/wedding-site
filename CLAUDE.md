@@ -236,7 +236,7 @@ value before), so each fact reads as its own group; the first gets none
 because it sits under a divider whose spacing matches the others.
 
 **Saturday's time is two lines**, "Ceremony at 16:00" / "Celebrations continue
-with food and drinks until 2am." (reworded on request, November 2026, because
+with food and drinks until 02:00." (reworded on request, November 2026, because
 "From 16:00" did not say what started then),
 written as one string with `\n`; the `dd` has `white-space:pre-line`. The
 calendar file runs 16:00 to 02:00 on the 13th. Side by side, Friday's

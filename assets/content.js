@@ -178,7 +178,7 @@ const SITE = {
         date:    { en: "12 June 2027",           it: "12 Giugno 2027" },
         name:    { en: "Ceremony and Reception", it: "Cerimonia e ricevimento" },
         /* Two lines: \n becomes a line break (white-space:pre-line on the dd). */
-        time:    { en: "Ceremony at 16:00\nCelebrations continue with food and drinks until\u00a02am.",
+        time:    { en: "Ceremony at 16:00\nCelebrations continue with food and drinks until\u00a002:00.",
                    it: "Cerimonia alle 16:00\nI festeggiamenti continuano con cibo e drink fino alle\u00a02:00." },
         venue:   "Villa Zarri",
         address: { en: "Via Ronco, 1, 40013 Castel Maggiore BO, Italy",

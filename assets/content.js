@@ -440,7 +440,7 @@ const SITE = {
                                               it: "Mercato coperto con diversi tavoli e diversi tipi di cibo." } },
       { name: "Antica Osteria Romagnola",    note: { en: "Traditional osteria, proudly Bolognese, classic local dishes",
                                               it: "Osteria tradizionale, orgogliosamente bolognese, piatti classici del posto" } },
-      { name: "Va Mo Là",                    note: { en: "An old library become restaurant",
+      { name: "Va Mo Là",                    note: { en: "An old library that became a restaurant",
                                               it: "Una vecchia libreria diventata ristorante" } },
       { name: "Berberè",                     note: { en: "Good pizza!",
                                               it: "Ottima pizza!" } },

@@ -143,8 +143,8 @@ const SITE = {
       "story-10.webp": { en: "Heels ready for the beach, Milano Marittima", it: "Tacchi pronti per la spiaggia, Milano Marittima" },
       "story-11.webp": { en: "Japan, 2025", it: "Giappone, 2025" },
       "story-12.webp": { en: "Some monastery, ready for morning prayer", it: "Un monastero qualunque, pronti per la preghiera del mattino" },
-      "story-13.webp": { en: "Paperwork day, 2026", it: "Giornata di scartoffie, 2026" },
-      "story-14.webp": { en: "Paperwork day, 2026", it: "Giornata di scartoffie, 2026" },
+      "story-13.webp": { en: "London, 2026", it: "Londra, 2026" },
+      "story-14.webp": { en: "London, 2026", it: "Londra, 2026" },
       "story-16.webp": { en: "Fire in the disco…", it: "Fuoco in discoteca…" }
     },
     hint:      { en: "Tap a photo to turn it over",   it: "Toccate una foto per girarla" }

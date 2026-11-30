@@ -618,18 +618,42 @@
         if (pass) img.setAttribute("aria-hidden", "true");   /* the copy */
         img.setAttribute("draggable", "false");
         if (!pass) live++;
+        var cap = c.captions && c.captions[file];
         /* Keyed off i, the index in the ORIGINAL list, so the copy is laid
            out identically to what it copies. The animation travels exactly
            one list, so cell i lands where cell i was and the seam is
            invisible however many photos there are. Never Math.random here:
            the two passes would disagree and the loop would visibly jump. */
-        track.appendChild(el("div", { class: "strip-cell",
-                                      style: cellStyle(i) }, [img]));
+        /* Two faces on a card that turns: the print, and its back with the
+           caption. Only a captioned print gets a back and can be turned. */
+        var cell = el("div", { class: "strip-cell" + (cap ? " has-back" : ""),
+                               style: cellStyle(i) }, [
+          el("div", { class: "strip-card" }, [
+            el("div", { class: "strip-front" }, [img]),
+            cap ? el("div", { class: "strip-back", "aria-hidden": "true" }, [
+              el("p", { text: t(cap) })
+            ]) : null
+          ])
+        ]);
+        if (cap && !pass) {
+          cell.setAttribute("tabindex", "0");
+          cell.setAttribute("role", "button");
+          cell.setAttribute("aria-pressed", "false");
+          cell.setAttribute("aria-label", t(cap));
+        }
+        track.appendChild(cell);
       });
     });
     if (!live) return null;
     var strip = el("div", { class: "strip", role: "group",
                             "aria-label": alt }, [track]);
+    if (c.captions) {
+      strip.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var cell = e.target.closest && e.target.closest(".has-back");
+        if (cell) { e.preventDefault(); flipCell(cell); }
+      });
+    }
     /* Every file could still 404. Then the row is empty and should go. */
     window.setTimeout(function () {
       if (!track.querySelector("img") && strip.parentNode) {
@@ -637,7 +661,16 @@
       }
     }, 4000);
     loopStrip(strip, track);
-    return strip;
+    if (!c.captions || !c.hint) return strip;
+    return el("div", { class: "strip-wrap" }, [
+      strip, el("p", { class: "strip-hint", text: t(
+        c.hintMouse && window.matchMedia && window.matchMedia("(hover:hover)").matches
+          ? c.hintMouse : c.hint) })
+    ]);
+  }
+  function flipCell(cell) {
+    var on = cell.classList.toggle("flipped");
+    if (cell.hasAttribute("aria-pressed")) cell.setAttribute("aria-pressed", on ? "true" : "false");
   }
 
   /* Scattered like prints dropped on a table: each one turned a little,
@@ -673,6 +706,7 @@
                 window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var x = 0, v = 0, period = 0, last = 0;
     var down = false, hover = false, seen = true, lastX = 0, lastT = 0;
+    var startX = 0, startY = 0, startT = 0;
 
     function measure() {
       var cells = track.children, n = cells.length / 2;
@@ -696,6 +730,7 @@
     box.addEventListener("pointerdown", function (e) {
       if (e.button) return;
       down = true; v = 0; lastX = e.clientX; lastT = e.timeStamp;
+      startX = e.clientX; startY = e.clientY; startT = e.timeStamp;
       box.classList.add("dragging");
       try { box.setPointerCapture(e.pointerId); } catch (err) {}
     });
@@ -711,6 +746,16 @@
         if (!down) return;
         down = false; box.classList.remove("dragging");
         if (ev === "pointercancel" || e.timeStamp - lastT > 80) v = 0;
+        /* A tap, not a drag: barely moved and quickly released. Turns the
+           print under the finger. The pointer is captured by the row, so
+           find the print by position, not by e.target. */
+        if (ev === "pointerup" && e.timeStamp - startT < 500 &&
+            Math.abs(e.clientX - startX) < 8 && Math.abs(e.clientY - startY) < 8) {
+          v = 0;
+          var hit = document.elementFromPoint(e.clientX, e.clientY);
+          var cell = hit && hit.closest && hit.closest(".has-back");
+          if (cell) flipCell(cell);
+        }
       });
     });
     box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });

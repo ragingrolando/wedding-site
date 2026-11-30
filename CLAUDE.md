@@ -368,6 +368,26 @@ so on), which clash with the WebP numbering: **look at an upload before
 assuming it replaces the same-numbered photo.** In the second batch none
 did; they became 9-16.
 
+**Each print turns over** (added November 2026). Tap or click it and the
+card spins round to a handwritten caption on its back; tap again to turn it
+back. Captions are `carousel.captions` in `content.js`, keyed by filename,
+written by Orlando; a photo with no caption does not turn. Structure:
+`.strip-cell` (tilt, lift, shadow, hover scale, `perspective`) holds
+`.strip-card` (the part that rotates) holding `.strip-front` (mount and
+photo) and `.strip-back`. The mount moved from the cell to the front face,
+because a background on the cell itself would z-fight the back face.
+A turned card gets `z-index:30` so the print lapping over it cannot hide
+the caption.
+
+Taps are told from drags in `loopStrip`: released within 500ms and moved
+under 8px. The row captures the pointer, so the print is found with
+`elementFromPoint`, not `e.target`. Captioned prints in the first pass are
+`role=button` with `aria-pressed` and turn with Enter or Space. A hint line
+sits under the row, "Tap…" on touch screens and "Click…" where there is a
+mouse (`hint` / `hintMouse`). The caption font is **Caveat 500**, added to
+the Google Fonts URL in `index.html` for this alone; it falls back to the
+system `cursive`. The drift does not stop while a card is turned.
+
 A missing file drops out; if every file is missing the strip removes itself
 after four seconds rather than leaving an empty band.
 

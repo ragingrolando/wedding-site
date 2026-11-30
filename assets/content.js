@@ -123,7 +123,29 @@ const SITE = {
     images: ["story-1.webp",  "story-2.webp",  "story-3.webp",  "story-4.webp",
              "story-5.webp",  "story-6.webp",  "story-7.webp",  "story-8.webp",
              "story-9.webp",  "story-10.webp", "story-11.webp", "story-12.webp",
-             "story-13.webp", "story-14.webp", "story-16.webp"]
+             "story-13.webp", "story-14.webp", "story-16.webp"],
+    /* Written on the back of each print. Tap or click a photo to turn it
+       over. A photo with no caption here does not turn. Keep them short:
+       the back is about 150px wide, so three short lines at most. */
+    captions: {
+      "story-1.webp":  "New York, 2024",
+      "story-2.webp":  { en: "Sofia’s graduation, 2015", it: "La laurea di Sofia, 2015" },
+      "story-3.webp":  { en: "Amalfi Coast", it: "Costiera Amalfitana" },
+      "story-4.webp":  { en: "Japan, mid-hike, 2025", it: "Giappone, a metà escursione, 2025" },
+      "story-5.webp":  "Vietnam, 2023",
+      "story-6.webp":  "Hawaii, 2022",
+      "story-7.webp":  "Vietnam, 2023",
+      "story-8.webp":  { en: "“Ready for the onsen”", it: "“Pronti per l’onsen”" },
+      "story-9.webp":  { en: "Table Mountain, Cape Town, 2017", it: "Table Mountain, Città del Capo, 2017" },
+      "story-10.webp": { en: "Heels ready for the beach, Milano Marittima", it: "Tacchi pronti per la spiaggia, Milano Marittima" },
+      "story-11.webp": { en: "Japan, 2025", it: "Giappone, 2025" },
+      "story-12.webp": { en: "Some monastery, ready for morning prayer", it: "Un monastero qualunque, pronti per la preghiera del mattino" },
+      "story-13.webp": { en: "Paperwork day, 2026", it: "Giornata di scartoffie, 2026" },
+      "story-14.webp": { en: "Paperwork day, 2026", it: "Giornata di scartoffie, 2026" },
+      "story-16.webp": { en: "Fire in the disco…", it: "Fuoco in discoteca…" }
+    },
+    hint:      { en: "Tap a photo to turn it over",   it: "Toccate una foto per girarla" },
+    hintMouse: { en: "Click a photo to turn it over", it: "Cliccate su una foto per girarla" }
   },
 
   rsvp: {

@@ -307,9 +307,33 @@ h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
 /* The print itself: white mount, deeper at the foot the way a Polaroid is,
    3px corners, and a shadow soft enough to sit on paper rather than float. */
 .strip-cell{
-  flex:0 0 auto;position:relative;
-  background:#fdfcf8;padding:9px 9px 30px;border-radius:3px;
+  flex:0 0 auto;position:relative;border-radius:3px;perspective:900px;
   box-shadow:0 1px 2px rgba(29,51,32,.10), 0 6px 16px rgba(29,51,32,.10);
+}
+/* The card turns inside the cell, so the tilt, lift and hover scale on the
+   cell are untouched. The shadow stays on the cell and does not turn. */
+.strip-card{position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.strip-cell.flipped{z-index:30!important}  /* above the print lapping over it */
+.strip-cell.flipped .strip-card{transform:rotateY(180deg)}
+.strip-front,.strip-back{
+  background:#fdfcf8;border-radius:3px;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+}
+.strip-front{padding:9px 9px 30px}
+.strip-back{
+  position:absolute;inset:0;transform:rotateY(180deg);
+  display:flex;align-items:center;justify-content:center;padding:14px;
+  background:#f8f3e8;
+}
+.strip-back p{
+  margin:0;max-width:none;text-align:center;color:var(--ink);
+  font-family:"Caveat",cursive;font-size:22px;line-height:1.15;font-weight:500;
+}
+.strip-cell.has-back{cursor:pointer}
+.strip-cell:focus-visible{outline:2px solid var(--portico-deep);outline-offset:3px}
+.strip-hint{
+  margin:12px auto 0;text-align:center;font-family:var(--util);font-size:12px;
+  letter-spacing:.08em;color:var(--ink-52);
 }
 /* Enlarges on hover, easing out (fast start, gentle finish; ease-in felt sluggish). `scale` is its own property, so it stacks on
    the inline tilt and lift from cellStyle() instead of replacing them. Only
@@ -330,11 +354,15 @@ h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
 }
 /* Reduced motion: main.js stops the drift; here the hover grows instantly. */
 @media (prefers-reduced-motion:reduce){
-  .strip-cell{transition:none}
+  .strip-cell,.strip-card{transition:none}
 }
 @media (max-width:560px){
-  .strip-cell{padding:7px 7px 24px}
+  .strip-front{padding:7px 7px 24px}
+  .strip-back{padding:10px}
+  .strip-back p{font-size:19px}
   .strip-track{padding:20px 24px 24px}
+  /* No hover here, so no room was added for it: undo the desktop offsets. */
+  .strip{margin:clamp(30px,4.5vw,48px) 0 0}
 }
 
 /* ----------------------------------------------------------------- section */

@@ -822,8 +822,10 @@ back to Georgia and typography changes cannot be judged.
 
 ## Still open
 
-1. **The two newest hotels' km are estimates.** Hotel Roma (7.4) and Hotel
-   Corona d'Oro (7.2) were placed by their neighbours, not measured. The
+1. **Three hotels' km are estimates.** Hotel Roma (7.4), Hotel Corona d'Oro
+   (7.2) and Residence San Luca (8.5, Via Filippo Turati 106; replaced
+   Saragozza Apartments, November 2026, and links to its own site, not Joy)
+   were placed by their neighbours, not measured. The
    Corona d'Oro link is a Joy "stays" search pinned to 11-13 June in GBP.
 2. **The teal.** `--verdigris` is the only cool colour on the page and the
    choice most likely to be wrong. Never resolved.

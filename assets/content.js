@@ -271,7 +271,9 @@ const SITE = {
       { name: "Hotel Touring Bologna",     km: 8.0, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/8c21ca0c-f5f4-43b9-9cce-958410b7df87",
         perk: { en: "Mention our wedding when booking for a small discount",
                 it: "Citate il nostro matrimonio quando prenotate: piccolo sconto" } },
-      { name: "Saragozza Apartments",      km: 8.0, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/c7d95b56-0339-47bf-9799-0e860990a09a" },
+      /* Via Filippo Turati 106, outside Porta Saragozza. Replaced Saragozza
+         Apartments on request, November 2026. km estimated, not measured. */
+      { name: "Residence San Luca",        km: 8.5, url: "https://residencesanluca.it/en/home-page-en/" },
       { name: "Hotel Porta San Mamolo",    km: 8.2, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/743384be-52f2-4cae-b74f-ca43629975c8" },
       { name: "Hotel Cavour",              km: 7.1, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/fe46fe94-33a3-4720-91ce-cb5bd18c66e1" },
       { name: "Art Hotel Orologio",        km: 7.4, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/832b2412-5321-47b8-a29a-39c0b1edf59f" },

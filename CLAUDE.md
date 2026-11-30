@@ -145,6 +145,7 @@ portico that runs through it.
 --wall-fade  .5  how much of the wall is veiled. 0 = full strength, 1 = gone
 --wt-*       the five font weights. See Type weight
 --card       #e9e3d1
+--card-orange #f7c99b  hotel tiles and the bank card (asked for "brighter orange")
 --ink        #1d3320   the pen line, verbatim from the painting
 --portico    #c05b3c   the arches
 --verdigris  #136d5f   darkened from the study's #20A98D for contrast
@@ -273,7 +274,10 @@ script, and they share the Q&A's rules (same divider, same chevron), with a
 larger heading and full width because the places run two columns.
 Headings are `bologna.placesTitle` and `bologna.foodTitle` in `content.js`.
 `fold()` in `buildBologna` wraps each list; add a third list by adding a
-third `fold()`. Open one by default with `open: ""` in its attributes.
+third `fold()`. **They carry a filled rust pill on the right reading
+Show / Hide (Mostra / Chiudi), with the chevron inside it**, because the bare
+chevron the Q&A uses was not obvious enough that these open (November 2026).
+The Q&A keeps the bare chevron. Words are `bologna.foldShow` / `foldHide`. Open one by default with `open: ""` in its attributes.
 
 `.subhead`, the old centred food heading, went with this. Its lesson stays
 true everywhere: `p` carries `max-width:var(--measure)`, so centring the text
@@ -292,6 +296,13 @@ The tile still links to the hotel's Joy page.
 
 ### Small touches
 
+- **Links inside paragraphs** are written `[text](https://…)` in any string
+  that goes through `paras()`; it builds a real link, opened in a new tab,
+  and never parses HTML. Used for the venue address in the Q&A, which opens
+  Google Maps (`maps.app.goo.gl/GZpm3Zizqw6Ng2wM8`).
+- **Hotel tiles and the bank card are `--card-orange`** (247,201,155). The
+  13px km figures in `--ink-52` measure 4.7:1 on it, so do not deepen the
+  orange further without raising them.
 - **A dancer after "Dancing is indoors."** in the Q&A. Any FAQ item can take
   `icon: "file.png"`; `buildFaq` appends it inline to the answer's last
   paragraph (`.inline-dancer`, 2.4em high, so it scales with the text).
@@ -382,9 +393,9 @@ the caption.
 Taps are told from drags in `loopStrip`: released within 500ms and moved
 under 8px. The row captures the pointer, so the print is found with
 `elementFromPoint`, not `e.target`. Captioned prints in the first pass are
-`role=button` with `aria-pressed` and turn with Enter or Space. A hint line
-sits under the row, "Tap…" on touch screens and "Click…" where there is a
-mouse (`hint` / `hintMouse`). The caption font is **Caveat 500**, added to
+`role=button` with `aria-pressed` and turn with Enter or Space. A hint line,
+"Tap a photo to turn it over", sits under the row **on touch screens only**;
+the "Click…" version for mice was removed on request. The caption font is **Caveat 500**, added to
 the Google Fonts URL in `index.html` for this alone; it falls back to the
 system `cursive`. **The drift stops while any print is turned over**, so the
 caption holds still to be read (asked for, November 2026). A real drag

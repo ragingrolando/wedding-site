@@ -110,8 +110,20 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
     return n;
   }
+  /* Paragraphs. A [text](url) in a string becomes a link that opens in a
+     new tab; everything else is plain text, never parsed as HTML. */
   function paras(list, cls) {
-    return tList(list).map(function (s) { return el("p", { class: cls, text: s }); });
+    return tList(list).map(function (s) {
+      var parts = String(s).split(/\[([^\]]+)\]\((https?:[^)\s]+)\)/);
+      if (parts.length === 1) return el("p", { class: cls, text: s });
+      var kids = [];
+      for (var i = 0; i < parts.length; i++) {
+        if (i % 3 === 0) { if (parts[i]) kids.push(document.createTextNode(parts[i])); }
+        else if (i % 3 === 1) kids.push(el("a", { class: "inline-link", href: parts[i + 1],
+                                                  target: "_blank", rel: "noopener", text: parts[i] }));
+      }
+      return el("p", { class: cls }, kids);
+    });
   }
   /* An <img> from images/ that quietly removes itself if the file is
      missing, so a typo or a not-yet-uploaded file never shows a broken icon. */
@@ -589,7 +601,13 @@
 
     function fold(title, list) {
       return el("details", { class: "bol-acc" }, [
-        el("summary", { text: t(title) }),
+        el("summary", {}, [
+          el("span", { class: "bol-acc-title", text: t(title) }),
+          el("span", { class: "bol-acc-cue", "aria-hidden": "true" }, [
+            el("span", { class: "cue-show", text: t(SITE.bologna.foldShow) }),
+            el("span", { class: "cue-hide", text: t(SITE.bologna.foldHide) })
+          ])
+        ]),
         el("div", { class: "bol-acc-body" }, [list])
       ]);
     }
@@ -661,11 +679,12 @@
       }
     }, 4000);
     loopStrip(strip, track);
-    if (!c.captions || !c.hint) return strip;
+    /* The hint is for touch screens only; with a mouse the pointer cursor
+       and the hover enlargement already invite a click. */
+    var mouse = window.matchMedia && window.matchMedia("(hover:hover)").matches;
+    if (!c.captions || !c.hint || mouse) return strip;
     return el("div", { class: "strip-wrap" }, [
-      strip, el("p", { class: "strip-hint", text: t(
-        c.hintMouse && window.matchMedia && window.matchMedia("(hover:hover)").matches
-          ? c.hintMouse : c.hint) })
+      strip, el("p", { class: "strip-hint", text: t(c.hint) })
     ]);
   }
   function flipCell(cell) {

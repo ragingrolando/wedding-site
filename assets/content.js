@@ -144,8 +144,7 @@ const SITE = {
       "story-14.webp": { en: "Paperwork day, 2026", it: "Giornata di scartoffie, 2026" },
       "story-16.webp": { en: "Fire in the disco…", it: "Fuoco in discoteca…" }
     },
-    hint:      { en: "Tap a photo to turn it over",   it: "Toccate una foto per girarla" },
-    hintMouse: { en: "Click a photo to turn it over", it: "Cliccate su una foto per girarla" }
+    hint:      { en: "Tap a photo to turn it over",   it: "Toccate una foto per girarla" }
   },
 
   rsvp: {
@@ -324,13 +323,13 @@ const SITE = {
         a: {
           en: [
             "Villa Zarri is located just outside Bologna, a short journey from the city centre.",
-            "[Via Ronco 1, 40013, Castel Maggiore, BO]",
+            "[Via Ronco 1, 40013, Castel Maggiore, BO](https://maps.app.goo.gl/GZpm3Zizqw6Ng2wM8)",
             "By taxi: A taxi from Bologna city centre to Villa Zarri takes around 15-20 minutes, depending on traffic.",
             "Uber: Uber is available in Bologna, but only Uber Black (a high-end, premium service) operates in the city. It is therefore more expensive than a standard taxi."
           ],
           it: [
             "Villa Zarri si trova appena fuori Bologna, a pochi minuti dal centro città.",
-            "[Via Ronco 1, 40013, Castel Maggiore, BO]",
+            "[Via Ronco 1, 40013, Castel Maggiore, BO](https://maps.app.goo.gl/GZpm3Zizqw6Ng2wM8)",
             "In taxi: dal centro di Bologna, il tragitto in taxi dura circa 15-20 minuti, a seconda del traffico.",
             "Uber: Uber è disponibile a Bologna, ma offre esclusivamente il servizio Uber Black, un’opzione premium e quindi più costosa rispetto a un normale taxi."
           ]
@@ -449,6 +448,9 @@ const SITE = {
 
     /* The two accordion headings. Each list is folded away until opened. */
     placesTitle: { en: "Things to Do", it: "Cosa fare" },
+    /* The cue on the right of each closed accordion, and when it is open. */
+    foldShow: { en: "Show", it: "Mostra" },
+    foldHide: { en: "Hide", it: "Chiudi" },
     foodTitle: { en: "Our Favourite Food & Drinks Spots",
                 it: "I nostri posti preferiti per mangiare e bere" },
 

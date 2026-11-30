@@ -729,8 +729,9 @@ Everything else is verbatim, apart from content changes Orlando has asked
 for since (November 2026): the schedule retimed (arrival 15:30, ceremony
 16:00-17:00, aperitivo 17:00), the shuttle block removed, the taxi intro
 rewritten, the RSVP deadline moved to 30 April 2027, "We mean this" cut
-from the gift list, and the Monzo details added under "Honey Mooney". The dress code appears three times (lines 162,
-204, 207) and all three now read "Chic".
+from the gift list, and the Monzo details added under "Honey Mooney". The dress code appeared three times and all read "Chic"; the subtitle under
+the Dress Code heading was cut as a repeat (November 2026), leaving the
+Saturday card and the paragraph.
 
 ### The Italian is now complete
 

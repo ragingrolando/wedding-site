@@ -219,7 +219,6 @@ const SITE = {
   /* ---------------------------------------------------------------- dress code */
   dress: {
     title: { en: "Dress Code", it: "Dress Code" },
-    lead:  { en: "Summer Chic & Colourful", it: "Chic Estivo & Colorato" },
     body: {
       en: [
         "The guide dress code is Summer Chic & Colourful. Think linen suits and summer dresses on a hot Italian summer day. We want everyone to be comfortable, colourful, and happy.",

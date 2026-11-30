@@ -325,13 +325,13 @@ const SITE = {
             "Villa Zarri is located just outside Bologna, a short journey from the city centre.",
             "[Via Ronco 1, 40013, Castel Maggiore, BO](https://maps.app.goo.gl/GZpm3Zizqw6Ng2wM8)",
             "By taxi: A taxi from Bologna city centre to Villa Zarri takes around 15-20 minutes, depending on traffic.",
-            "Uber: Uber is available in Bologna, but only Uber Black (a high-end, premium service) operates in the city. It is therefore more expensive than a standard taxi."
+            "Uber: Uber is available in Bologna."
           ],
           it: [
             "Villa Zarri si trova appena fuori Bologna, a pochi minuti dal centro città.",
             "[Via Ronco 1, 40013, Castel Maggiore, BO](https://maps.app.goo.gl/GZpm3Zizqw6Ng2wM8)",
             "In taxi: dal centro di Bologna, il tragitto in taxi dura circa 15-20 minuti, a seconda del traffico.",
-            "Uber: Uber è disponibile a Bologna, ma offre esclusivamente il servizio Uber Black, un’opzione premium e quindi più costosa rispetto a un normale taxi."
+            "Uber: Uber è disponibile a Bologna."
           ]
         }
       },

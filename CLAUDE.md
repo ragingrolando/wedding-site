@@ -308,7 +308,8 @@ The tile still links to the hotel's Joy page.
   `icon: "file.png"`; `buildFaq` appends it inline to the answer's last
   paragraph (`.inline-dancer`, 2.4em high, so it scales with the text).
 - **Uber is a taxi app chip** beside BTaxi and IT Taxi, added on request.
-  The Q&A already says only Uber Black runs in Bologna and costs more.
+  The Q&A's line that only Uber Black runs there, at a premium, was cut on
+  request (November 2026); it now just says Uber is available.
 
 ### The Q&A comes last
 

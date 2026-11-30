@@ -274,10 +274,11 @@ script, and they share the Q&A's rules (same divider, same chevron), with a
 larger heading and full width because the places run two columns.
 Headings are `bologna.placesTitle` and `bologna.foodTitle` in `content.js`.
 `fold()` in `buildBologna` wraps each list; add a third list by adding a
-third `fold()`. **They carry a filled rust pill on the right reading
-Show / Hide (Mostra / Chiudi), with the chevron inside it**, because the bare
-chevron the Q&A uses was not obvious enough that these open (November 2026).
-The Q&A keeps the bare chevron. Words are `bologna.foldShow` / `foldHide`. Open one by default with `open: ""` in its attributes.
+third `fold()`. **The row tints rust on hover and its chevron is heavier
+(2.5px, 12px) than the Q&A's**, because these were not obvious enough that
+they open (November 2026). A "Show / Hide" pill was tried first and
+rejected. The summary runs 16px past the column each side (negative margin,
+matching padding) so the tint has room without moving the title. Open one by default with `open: ""` in its attributes.
 
 `.subhead`, the old centred food heading, went with this. Its lesson stays
 true everywhere: `p` carries `max-width:var(--measure)`, so centring the text

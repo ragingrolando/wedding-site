@@ -601,13 +601,7 @@
 
     function fold(title, list) {
       return el("details", { class: "bol-acc" }, [
-        el("summary", {}, [
-          el("span", { class: "bol-acc-title", text: t(title) }),
-          el("span", { class: "bol-acc-cue", "aria-hidden": "true" }, [
-            el("span", { class: "cue-show", text: t(SITE.bologna.foldShow) }),
-            el("span", { class: "cue-hide", text: t(SITE.bologna.foldHide) })
-          ])
-        ]),
+        el("summary", { text: t(title) }),
         el("div", { class: "bol-acc-body" }, [list])
       ]);
     }

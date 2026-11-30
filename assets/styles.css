@@ -647,26 +647,13 @@ p+p{margin-top:.85em}
    the Q&A (the places run two columns), and a larger heading, because these
    are two section-level headings rather than eight questions. */
 .bol-accs{margin-top:clamp(44px,6vw,72px);border-top:1px solid var(--line)}
-.bol-acc>summary{font-size:clamp(22px,2.6vw,27px);padding:22px 0;
-  display:flex;align-items:center;justify-content:space-between;gap:16px}
-/* Asked to be more obviously openable: a filled rust pill saying Show or
-   Hide, with the chevron inside it, in place of the bare chevron. */
-.bol-acc>summary::after{display:none}
-.bol-acc-cue{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;
-  background:var(--portico-deep);color:var(--paper);border-radius:999px;padding:9px 16px 9px 18px;
-  font-family:var(--util);font-size:12px;font-weight:var(--wt-util-strong);
-  letter-spacing:.14em;text-transform:uppercase;transition:background .2s;
-}
-.bol-acc-cue::after{
-  content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);transition:transform .2s;
-}
-.bol-acc[open] .bol-acc-cue::after{transform:translateY(2px) rotate(225deg)}
-.bol-acc .cue-hide,.bol-acc[open] .cue-show{display:none}
-.bol-acc[open] .cue-hide{display:inline}
-.bol-acc>summary:hover .bol-acc-cue{background:var(--ink)}
-.bol-acc>summary:focus-visible{outline:2px solid var(--portico-deep);outline-offset:4px}
+.bol-acc>summary{font-size:clamp(22px,2.6vw,27px);padding:24px 52px 24px 16px;
+  margin:0 -16px;border-radius:3px;transition:background .2s}
+/* Asked to be more obviously openable: the row tints on hover and the
+   chevron is heavier and larger than the Q&A's. */
+.bol-acc>summary:hover{background:rgba(192,91,60,.09)}
+.bol-acc>summary::after{right:22px;width:12px;height:12px;border-right-width:2.5px;border-bottom-width:2.5px}
+.bol-acc>summary:focus-visible{outline:2px solid var(--portico-deep);outline-offset:2px}
 .bol-acc-body{padding:6px 0 clamp(34px,4vw,48px)}
 .places{list-style:none;display:grid;gap:clamp(22px,3vw,34px);
   grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));

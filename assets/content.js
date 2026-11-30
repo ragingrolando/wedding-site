@@ -448,9 +448,6 @@ const SITE = {
 
     /* The two accordion headings. Each list is folded away until opened. */
     placesTitle: { en: "Things to Do", it: "Cosa fare" },
-    /* The cue on the right of each closed accordion, and when it is open. */
-    foldShow: { en: "Show", it: "Mostra" },
-    foldHide: { en: "Hide", it: "Chiudi" },
     foodTitle: { en: "Our Favourite Food & Drinks Spots",
                 it: "I nostri posti preferiti per mangiare e bere" },
 

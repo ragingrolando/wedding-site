@@ -721,7 +721,11 @@
       last = t;
       if (!down && seen) {
         if (Math.abs(v) > 0.005) { x += v * dt; v *= Math.pow(0.004, dt / 1000); }
-        else if (!hover && !still) { v = 0; x -= SPEED * dt / 1000; }
+        /* No drift while a print is turned over, so its caption stays
+           put while it is read. */
+        else if (!hover && !still && !track.querySelector(".flipped")) {
+          v = 0; x -= SPEED * dt / 1000;
+        }
         draw();
       }
       window.requestAnimationFrame(frame);
@@ -738,6 +742,11 @@
       if (!down) return;
       var dx = e.clientX - lastX, dt = Math.max(e.timeStamp - lastT, 1);
       x += dx; v = dx / dt;           /* px per ms, for the coast */
+      /* A real drag turns every print face up again, so the row cannot be
+         left paused by a turned print that has been dragged out of sight. */
+      if (Math.abs(e.clientX - startX) >= 8) {
+        [].forEach.call(track.querySelectorAll(".flipped"), flipCell);
+      }
       lastX = e.clientX; lastT = e.timeStamp;
       draw();
     });

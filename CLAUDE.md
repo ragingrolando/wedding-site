@@ -301,9 +301,12 @@ The tile still links to the hotel's Joy page.
   that goes through `paras()`; it builds a real link, opened in a new tab,
   and never parses HTML. Used for the venue address in the Q&A, which opens
   Google Maps (`maps.app.goo.gl/GZpm3Zizqw6Ng2wM8`).
-- **Hotel tiles and the bank card are `--card-orange`** (247,201,155). The
-  13px km figures in `--ink-52` measure 4.7:1 on it, so do not deepen the
-  orange further without raising them.
+- **Hotel tiles and the bank card are `--card-orange`** (247,201,155) with
+  a terracotta hairline border (`rgba(192,91,60,.28)`). Hotel hover goes one
+  shade deeper in the same hue (`#f3bb88`, border at .6), option A of three
+  shown in November 2026. It replaced a khaki `--line` border and a hover to
+  pale cream with a teal border, which clashed. The km figures are
+  `--ink-72` on these cards, 4.9:1 on the hover shade; `--ink-52` would fail.
 - **A dancer after "Dancing is indoors."** in the Q&A. Any FAQ item can take
   `icon: "file.png"`; `buildFaq` appends it inline to the answer's last
   paragraph (`.inline-dancer`, 2.4em high, so it scales with the text).
@@ -655,7 +658,8 @@ on request, along with its CSS. The page's meta description still says
 
 **The dancing couple** (`dancing-bride-groom.png`, `.hero-couple`, 78-104px
 wide) sits centred above the names, added on request November 2026. It is
-the same drawing as the 30px one in the nav bar.
+the same drawing as the 30px one in the nav bar. Because of it, `motifs`
+no longer starts with the couple, so When and Where gets the jumping pair.
 
 `heroTextBelow: true` in `content.js`. The painting holds the first screen on
 its own; the names arrive on scroll, using the same reveal every section uses.

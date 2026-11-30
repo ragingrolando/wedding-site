@@ -582,10 +582,13 @@ p+p{margin-top:.85em}
 .hotels a{
   display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;box-sizing:border-box;
   text-decoration:none;padding:15px 18px;background:var(--card-orange);
-  border:1px solid var(--line);border-radius:3px;transition:border-color .2s,background .2s;
+  border:1px solid rgba(192,91,60,.28);border-radius:3px;transition:border-color .2s,background .2s;
 }
-.hotels a:hover{border-color:var(--verdigris);background:var(--paper)}
-.hotels .km{font-family:var(--util);font-size:13px;color:var(--ink-52);white-space:nowrap}
+/* Option A, chosen November 2026: everything in the terracotta family.
+   Hover goes one shade deeper in the same hue; the old pale cream fill and
+   teal border read as switched off and as a clash. */
+.hotels a:hover{border-color:rgba(160,74,44,.6);background:#f3bb88}
+.hotels .km{font-family:var(--util);font-size:13px;color:var(--ink-72);white-space:nowrap}
 /* A hotel with a deal for wedding guests: one small line under the name. */
 .hotel-main{display:flex;flex-direction:column;gap:2px}
 .perk{font-size:14px;color:var(--ink-72);line-height:1.35}
@@ -612,7 +615,7 @@ p+p{margin-top:.85em}
 
 /* -------------------------------------------------------------------- gifts */
 .bank{max-width:540px;margin:34px auto 0;background:var(--card-orange);
-  border:1px solid var(--line);border-radius:3px;padding:28px 32px}
+  border:1px solid rgba(192,91,60,.28);border-radius:3px;padding:28px 32px}
 .bank dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-items:baseline}
 .bank dt{font-family:var(--util);font-size:11px;font-weight:var(--wt-util-strong);letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink-52)}

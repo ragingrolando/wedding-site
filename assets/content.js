@@ -51,12 +51,15 @@ const SITE = {
   /* Single dancers, cut out of the painting. One sits beside each section
      heading, cycling through this list. A white background is fine: it is
      blended away against the page, so plain crops work.                  */
+  /* Cycled down the page in this order. The couple is not first: the hero
+     shows it just above When and Where. Kick is not landing on the Q&A,
+     which already has it inline after "Dancing is indoors". */
   motifs: [
-    "dancing-bride-groom.png",
     "dancing-jump.png",
-    "dancing-kick.png",
     "dancing-skank.png",
-    "dancing-upsidedown.png"
+    "dancing-kick.png",
+    "dancing-upsidedown.png",
+    "dancing-bride-groom.png"
   ],
 
   /* The row of dancers. Shown twice: closing the running order, and again

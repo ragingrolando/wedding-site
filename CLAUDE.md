@@ -411,6 +411,8 @@ system `cursive`. **The drift stops while any print is turned over**, so the
 caption holds still to be read (asked for, November 2026). A real drag
 (8px or more) turns every print face up again, which restarts the drift;
 otherwise a turned print dragged out of sight would leave the row stuck.
+Scrolling the row fully off screen also turns every print face up
+(the IntersectionObserver in `loopStrip`), asked for November 2026.
 
 A missing file drops out; if every file is missing the strip removes itself
 after four seconds rather than leaving an empty band.

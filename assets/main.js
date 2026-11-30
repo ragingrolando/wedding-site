@@ -787,8 +787,12 @@
 
     /* Nothing to do while the row is off screen. */
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; last = 0; })
-        .observe(box);
+      new IntersectionObserver(function (es) {
+        seen = es[0].isIntersecting; last = 0;
+        /* Scrolled away: every print goes back to its photo side, so the
+           row is face up (and drifting) when the guest comes back. */
+        if (!seen) [].forEach.call(track.querySelectorAll(".flipped"), flipCell);
+      }).observe(box);
     }
     /* Widths change as photos load and as the window resizes. */
     track.addEventListener("load", measure, true);

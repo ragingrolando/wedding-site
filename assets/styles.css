@@ -779,6 +779,7 @@ footer p{max-width:none;margin-top:14px;font-family:var(--util);font-size:11px;
    scrolling with a thumb. */
 .hero-wrap-below .hero-plate{margin:0 auto clamp(26px,3.5vw,44px)}
 .hero-wrap-below .hero-plate-img{max-height:calc(100svh - 104px)}
+.hero-couple{display:block;width:clamp(78px,8vw,104px);height:auto;margin:0 auto clamp(8px,1.2vw,14px)}
 .hero.hero-below{padding-top:0;padding-bottom:clamp(30px,4.5vw,56px)}
 
 .hero-plate{margin:0 auto clamp(40px,6vw,68px);padding:0 var(--gut);max-width:1240px;text-align:center}

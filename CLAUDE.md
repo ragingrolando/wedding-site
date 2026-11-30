@@ -653,6 +653,10 @@ The "We're getting married" / "Ci sposiamo" line above the names was removed
 on request, along with its CSS. The page's meta description still says
 "getting married"; that is link-preview text, not on the page.
 
+**The dancing couple** (`dancing-bride-groom.png`, `.hero-couple`, 78-104px
+wide) sits centred above the names, added on request November 2026. It is
+the same drawing as the 30px one in the nav bar.
+
 `heroTextBelow: true` in `content.js`. The painting holds the first screen on
 its own; the names arrive on scroll, using the same reveal every section uses.
 **No pinning and no scroll hijacking.** Set to `false` to put the names back
@@ -675,7 +679,7 @@ screen cannot fill it without cropping. It degrades to painting-then-names.
 | `hero-extended-with-text.jpg` | **no** | The print version for the invitation, canvas extended for bleed. Kept deliberately |
 | `dancing-row.png` | twice | Under the RSVP button, and the footer |
 | `dancing-*.png` (4 more) | motifs | Cycled beside section headings |
-| `dancing-bride-groom.png` | nav + motif | 30px beside the names in the top bar |
+| `dancing-bride-groom.png` | nav, hero + motif | 30px beside the names in the top bar; above the hero names |
 | `via-saragozza.webp` | Bologna | 2100 × 2082, beside the intro |
 | `concrete-wall.webp` | everywhere | 497 × 545, 178KB. A terracotta whose image is all in its alpha. See The wall texture |
 | `moka-pot.png` / `tea-cup.png` | language toggle | IT and EN |

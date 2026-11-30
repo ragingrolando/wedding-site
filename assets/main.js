@@ -295,6 +295,8 @@
                           style: "background-image:url('images/" + SITE.heroImage + "')" }) : null,
       el("div", { class: "hero-veil" }),
       el("div", {}, [
+        /* The dancing couple above the names, asked for November 2026. */
+        art("dancing-bride-groom.png", "hero-couple"),
         el("h1", { class: "hero-names" },
            coupleMark(SITE.names.first, SITE.names.second)),
         el("p", { class: "hero-meta" }, [

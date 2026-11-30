@@ -286,6 +286,11 @@ inside a `p` is not centring the `p`; give it `margin-inline:auto`.
 
 ### Places to Stay: the wedding discount
 
+**The section has no intro paragraph.** The Joy line ("book … using the
+wedding code ORLANDO-SOFIA") was removed on request, November 2026, so the
+code appears nowhere on the site. The tiles still link to Joy pages.
+`buildStay` skips the paragraph when `stay.intro` is absent.
+
 Hotel Touring Bologna gives wedding guests a small discount if they mention
 the wedding when booking (agreed with the hotel, November 2026). It is
 **deliberately quiet**: one small grey line under the hotel name, in its

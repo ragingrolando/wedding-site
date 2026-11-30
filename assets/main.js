@@ -465,7 +465,7 @@
     }));
     var kids = [
       sectionHead(SITE.stay.title),
-      el("div", { class: "narrow", style: "margin:0 auto 32px" }, paras(SITE.stay.intro)),
+      SITE.stay.intro ? el("div", { class: "narrow", style: "margin:0 auto 32px" }, paras(SITE.stay.intro)) : null,
       list
     ];
     if (SITE.stay.more && SITE.stay.more.length) {

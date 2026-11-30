@@ -262,10 +262,9 @@ const SITE = {
      group rate and the ORLANDO-SOFIA code actually live.                    */
   stay: {
     title: { en: "Places to Stay", it: "Dove alloggiare" },
-    intro: {
-      en: ["We've sorted guest accommodation through Joy. To ensure your stay is included with the wedding group, please book one of the hotel options below using the wedding code ORLANDO-SOFIA."],
-      it: ["Abbiamo organizzato gli alloggi tramite Joy. Per essere inseriti nel gruppo del matrimonio, prenotate una delle strutture qui sotto usando il codice ORLANDO-SOFIA."]
-    },
+    /* The intro (Joy group booking, code ORLANDO-SOFIA) was removed on
+       request, November 2026. Add intro: { en: [...], it: [...] } to bring
+       a paragraph back above the hotels. */
     hotels: [
       { name: "Hotel Brun",                km: 7.6, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/96d47209-7d34-465e-826f-daa324b47ddc" },
       /* perk: a deal for wedding guests, shown as a small line under the name. */

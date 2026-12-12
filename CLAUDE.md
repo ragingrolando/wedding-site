@@ -262,7 +262,9 @@ URL overrides the Directions link's map search (Friday uses
 for a venue not yet booked.
 
 **"Directions" is "Come arrivare" in Italian** (was "Indicazioni"), and
-Saturday's second line reads "will continue" / "continueranno".
+Saturday's second line reads "Celebrations will continue until 02:00." /
+"I festeggiamenti continueranno fino alle 2:00." ("with food and drinks" /
+"con cibo e drink" cut on request, December 2026).
 
 ### Bologna folds away
 

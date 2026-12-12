@@ -210,21 +210,25 @@ h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
 .nav-rsvp{
   flex:0 0 auto;font-family:var(--util);font-size:11px;font-weight:var(--wt-util-strong);
   letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
-  padding:9px 18px;border-radius:2px;
+  /* Same fixed height as the language toggle beside it (--topbar-ctl). */
+  display:inline-flex;align-items:center;box-sizing:border-box;height:var(--topbar-ctl);
+  padding:0 18px;border-radius:2px;
   background:var(--portico-deep);color:var(--paper);white-space:nowrap;
   transition:background .2s;
 }
 .nav-rsvp:hover{background:var(--ink)}
 
-.lang{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+:root{--topbar-ctl:40px}  /* height of the RSVP button and the language toggle */
+.lang{display:flex;flex:0 0 auto;box-sizing:border-box;height:var(--topbar-ctl);
+  border:1px solid var(--line);border-radius:2px;overflow:hidden}
 .lang button{
-  font-family:var(--util);font-size:10px;font-weight:var(--wt-util-strong);letter-spacing:.1em;
-  display:flex;align-items:center;gap:5px;
-  background:none;border:0;color:var(--ink-52);cursor:pointer;padding:6px 10px;
+  font-family:var(--util);font-size:12px;font-weight:var(--wt-util-strong);letter-spacing:.1em;
+  display:flex;align-items:center;gap:7px;height:100%;
+  background:none;border:0;color:var(--ink-52);cursor:pointer;padding:0 14px;
   transition:background .2s,color .2s;
 }
 .lang button[aria-pressed="true"]{background:var(--verdigris);color:var(--paper)}
-.lang svg{width:17px;height:17px;flex:0 0 auto;display:block}
+.lang svg{width:21px;height:21px;flex:0 0 auto;display:block}
 .lang-code{line-height:1}
 
 /* -------------------------------------------------------------------- hero */
@@ -937,11 +941,14 @@ footer p{max-width:none;margin-top:14px;font-family:var(--util);font-size:11px;
   .row{grid-template-columns:1fr}
   .hero-meta span{display:block;padding:4px 0}
   .hero-meta span+span{border-left:0}
-  .topbar-inner{gap:10px}
+  .topbar-inner{gap:8px}
   .brand{font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .nav-rsvp{font-size:10px;padding:8px 14px;letter-spacing:.08em}
-  .lang button{padding:5px 8px;gap:4px;font-size:9px}
-  .lang svg{width:16px;height:16px}
+  :root{--topbar-ctl:36px}
+  .nav-rsvp{font-size:10px;padding:0 14px;letter-spacing:.08em}
+  /* Tight on purpose: at 390px the name, RSVP and this toggle have about
+     350px between them. Any wider and the toggle drops to its own row. */
+  .lang button{padding:0 7px;gap:4px;font-size:10.5px;letter-spacing:.06em}
+  .lang svg{width:18px;height:18px}
   .nav{gap:16px}
   .nav a{font-size:11px}
   /* One line, or the second drops past the wash onto the hill */

@@ -331,6 +331,14 @@ tightest pair at dE 3.08, which existed before as Stay/Q&A.
 
 ### The nav is a scroller, not a menu
 
+**The RSVP button and the language toggle share one height**,
+`--topbar-ctl`: 40px, or 36px under 560px (asked for, December 2026). The
+toggle was also made bigger: 12px labels and 21px icons on desktop. On a
+phone it is deliberately tight (7px padding, 8px bar gap): at 390px the name,
+RSVP and toggle have about 350px and use 342px, measured with fallback
+fonts, so check on a real phone after touching it. At 320px the toggle
+wraps under the name, as it always did.
+
 There is no burger. The nav is a flex row with `overflow-x:auto` and a mask
 that fades its last stretch when there is more to scroll to. `main.js` toggles
 `.fade-start` / `.fade-end` so nothing is dimmed at either end.

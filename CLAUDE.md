@@ -14,7 +14,7 @@ decided and why, and what is still open.
 | Date | Saturday 12 June 2027 |
 | Venue | Villa Zarri, Via Ronco 1, 40013 Castel Maggiore BO, Italy |
 | Ceremony | 16:00, guests welcome from 15:30; celebrating until 02:00 |
-| Friday drinks | 11 June, from around 17:00, central Bologna, **time and venue TBC** |
+| Friday Aperitivo | 11 June, 18:00, Il Caffè Della Corte Bistrot, Corte Isolani 5b, Bologna |
 | Languages | English and Italian |
 | Live at | `https://orlando-and-sofia.com` |
 
@@ -252,16 +252,23 @@ and the row moved here. Recover it from `69c1a7b` if it is ever wanted.
 
 **Friday has no dress code** (removed on request, November 2026). An event
 without `dress` renders no Dress code row and gets `.no-dress`, which moves
-its foot up into the empty third row so the card has no hole. Its time reads
-"From around 17:00" / "Exact time to be confirmed"; the calendar file starts
-at 17:00 and still ends at 21:00 as a placeholder.
+its foot up into the empty third row so the card has no hole.
 
-**The Friday venue is TBC.** `tbc: true` on the event hides the Directions
-link, which would otherwise map-search "Location to be confirmed". When it is booked: fill in
-`venue` and `address`, delete `tbc`. The calendar file still carries "Venue
-TBC, Central Bologna" as its location until then.
+**Friday is booked** (December 2026): "Friday Aperitivo" / "Aperitivo tra
+amici", 18:00, Il Caffè Della Corte Bistrot, Corte Isolani 5b. The calendar
+file runs 18:00 to 21:00; the end is still a placeholder. An event's `map`
+URL overrides the Directions link's map search (Friday uses
+`maps.app.goo.gl/g8FaECdXDun8t8ye6`). `tbc: true` still hides Directions
+for a venue not yet booked.
+
+**"Directions" is "Come arrivare" in Italian** (was "Indicazioni"), and
+Saturday's second line reads "will continue" / "continueranno".
 
 ### Bologna folds away
+
+The heading is **"Living Like a Local" / "Vivere da Bolognese"**, with
+"Spending time in Bologna" / "Passare del tempo a Bologna" as the line
+under it (`title` and `kicker`, swapped on request December 2026).
 
 Below the Via Saragozza painting and the intro, the two long lists sit in
 two accordions, **closed on arrival**: "Things to Do" / "Cosa fare" (16
@@ -285,6 +292,10 @@ true everywhere: `p` carries `max-width:var(--measure)`, so centring the text
 inside a `p` is not centring the `p`; give it `margin-inline:auto`.
 
 ### Places to Stay: the wedding discount
+
+Hotel Porta San Mamolo was removed and Hotel Roma now links to its own
+site, `hotelroma.biz`, not Joy (December 2026). The Italian nav label is
+"Hotels", not "Dormire".
 
 **The section has no intro paragraph.** The Joy line ("book … using the
 wedding code ORLANDO-SOFIA") was removed on request, November 2026, so the
@@ -421,6 +432,11 @@ caption holds still to be read (asked for, November 2026). A real drag
 otherwise a turned print dragged out of sight would leave the row stuck.
 Scrolling the row fully off screen also turns every print face up
 (the IntersectionObserver in `loopStrip`), asked for November 2026.
+
+**`carousel.onTop` lists prints drawn above both neighbours** (z-index 20,
+instead of 10-12 and lapped by the next). Holds `story-1.webp`, the New York
+gallery photo, asked for December 2026. Hover (40) and turned (30) still
+beat it.
 
 A missing file drops out; if every file is missing the strip removes itself
 after four seconds rather than leaving an empty band.
@@ -832,7 +848,7 @@ back to Georgia and typography changes cannot be judged.
 
 ## Still open
 
-1. **Three hotels' km are estimates.** Hotel Roma (7.4), Hotel Corona d'Oro
+1. **Three hotels' km are estimates.** Hotel Roma (7.4, links to its own site), Hotel Corona d'Oro
    (7.2) and Residence San Luca (8.5, Via Filippo Turati 106; replaced
    Saragozza Apartments, November 2026, and links to its own site, not Joy)
    were placed by their neighbours, not measured. The

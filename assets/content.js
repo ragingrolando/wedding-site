@@ -127,6 +127,8 @@ const SITE = {
              "story-5.webp",  "story-6.webp",  "story-7.webp",  "story-8.webp",
              "story-9.webp",  "story-10.webp", "story-11.webp", "story-12.webp",
              "story-13.webp", "story-14.webp", "story-16.webp"],
+    /* Drawn above both neighbours rather than lapped by the next print. */
+    onTop: ["story-1.webp"],
     /* Written on the back of each print. Tap or click a photo to turn it
        over. A photo with no caption here does not turn. Keep them short:
        the back is about 150px wide, so three short lines at most. */
@@ -164,7 +166,7 @@ const SITE = {
     { id: "when",      label: { en: "When & Where", it: "Quando e Dove" } },
     { id: "dress",     label: { en: "Dress Code",   it: "Dress Code" } },
     { id: "transport", label: { en: "Transport",    it: "Trasporti" } },
-    { id: "stay",      label: { en: "Stay",         it: "Dormire" } },
+    { id: "stay",      label: { en: "Stay",         it: "Hotels" } },
     { id: "gifts",     label: { en: "Gifts",        it: "Regali" } },
     { id: "bologna",   label: { en: "Bologna",      it: "Bologna" } },
     /* afterRsvp: rendered below the RSVP section and its photo strip. */
@@ -182,29 +184,28 @@ const SITE = {
         /* The date is the headline of the card; the weekday sits above it. */
         weekday: { en: "Friday",               it: "Venerdì" },
         date:    { en: "11 June 2027",         it: "11 Giugno 2027" },
-        name:    { en: "Welcome Drinks",       it: "Aperitivo di benvenuto" },
-        time:    { en: "From around 17:00\nExact time to be confirmed",
-                   it: "Dalle 17:00 circa\nOrario esatto da confermare" },
-        /* The venue is not booked yet. tbc hides the Directions link; delete
-           it and fill in venue and address once it is. */
-        tbc:     true,
-        venue:   { en: "Location to be confirmed", it: "Luogo da confermare" },
-        address: { en: "Bologna city centre", it: "Centro di Bologna" },
+        name:    { en: "Friday Aperitivo",     it: "Aperitivo tra amici" },
+        time:    "18:00",
+        venue:   "Il Caffè Della Corte Bistrot",
+        address: { en: "Corte Isolani, 5b, 40125 Bologna BO, Italy",
+                   it: "Corte Isolani, 5b, 40125 Bologna BO, Italia" },
+        /* map: the Directions link goes here instead of a map search. */
+        map:     "https://maps.app.goo.gl/g8FaECdXDun8t8ye6",
         /* No dress code on Friday, removed on request. A missing dress
            renders no Dress code row at all. */
         note: {
-          en: "For those of you travelling from out of town, we're organising to meet for drinks somewhere in the heart of Bologna.",
-          it: "Per chi arriva da fuori città, ci stiamo organizzando per trovarci a bere qualcosa nel cuore di Bologna."
+          en: "For those travelling out of town, we’ll be meeting for a drink. Nothing formal, just a chance to say “ciao!” before the big day.",
+          it: "Ci vediamo la sera prima per un aperitivo. Niente di formale, per accogliere chi arriva da lontano."
         },
-        cal: { start: "2027-06-11T17:00:00", end: "2027-06-11T21:00:00" }
+        cal: { start: "2027-06-11T18:00:00", end: "2027-06-11T21:00:00" }
       },
       {
         weekday: { en: "Saturday",               it: "Sabato" },
         date:    { en: "12 June 2027",           it: "12 Giugno 2027" },
         name:    { en: "Ceremony and Reception", it: "Cerimonia e ricevimento" },
         /* Two lines: \n becomes a line break (white-space:pre-line on the dd). */
-        time:    { en: "Ceremony at 16:00\nCelebrations continue with food and drinks until\u00a002:00.",
-                   it: "Cerimonia alle 16:00\nI festeggiamenti continuano con cibo e drink fino alle\u00a02:00." },
+        time:    { en: "Ceremony at 16:00\nCelebrations will continue with food and drinks until\u00a002:00.",
+                   it: "Cerimonia alle 16:00\nI festeggiamenti continueranno con cibo e drink fino alle\u00a02:00." },
         venue:   "Villa Zarri",
         address: { en: "Via Ronco, 1, 40013 Castel Maggiore BO, Italy",
                    it: "Via Ronco, 1, 40013 Castel Maggiore BO, Italia" },
@@ -221,14 +222,14 @@ const SITE = {
     title: { en: "Dress Code", it: "Dress Code" },
     body: {
       en: [
-        "The guide dress code is Summer Chic & Colourful. Think linen suits and summer dresses on a hot Italian summer day. We want everyone to be comfortable, colourful, and happy.",
-        "A few things to keep in mind: It is likely to be very hot and the floor is mainly grass, so consider this when choosing your fabric and shoes.",
+        "The guide dress code is Summer Chic & Colourful. Think linen suits and summer dresses on a hot Italian summer day. We want everyone to be comfortable, colourful and happy.",
+        "A few things to keep in mind: it is likely to be very hot and the floor is mainly grass, so consider this when choosing your fabric and shoes.",
         "If you're not sure, drop us a text."
       ],
       it: [
         "Il dress code consigliato è: Chic Estivo & Colorato. Immaginate completi in lino e abiti estivi da indossare durante una calda giornata d’estate italiana. Vogliamo che tutti si sentano a proprio agio, eleganti, colorati e felici.",
-        "Alcune cose da tenere a mente: È molto probabile che faccia caldo e gran parte della location sarà su prato, quindi vi consigliamo di tenerne conto nella scelta dei tessuti e delle scarpe.",
-        "Se avete dubbi, scriveteci pure un messaggio."
+        "È molto probabile che faccia caldo e gran parte della location sarà su prato, quindi vi consigliamo di tenerne conto nella scelta dei tessuti e delle scarpe.",
+        "Se avete dubbi, scriveteci un messaggio."
       ]
     }
   },
@@ -238,7 +239,7 @@ const SITE = {
     title: { en: "Transport", it: "Trasporti" },
     blocks: [
       {
-        heading: { en: "Taxis:", it: "Taxi:" },
+        heading: { en: "Taxis", it: "Taxi" },
         body: {
           en: ["These are some services you can use:"],
           it: ["Ecco alcuni servizi che potete utilizzare:"]
@@ -270,16 +271,15 @@ const SITE = {
       /* perk: a deal for wedding guests, shown as a small line under the name. */
       { name: "Hotel Touring Bologna",     km: 8.0, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/8c21ca0c-f5f4-43b9-9cce-958410b7df87",
         perk: { en: "Mention our wedding when booking for a small discount",
-                it: "Citate il nostro matrimonio quando prenotate: piccolo sconto" } },
+                it: "Citate il nostro matrimonio quando prenotate per un piccolo sconto" } },
       /* Via Filippo Turati 106, outside Porta Saragozza. Replaced Saragozza
          Apartments on request, November 2026. km estimated, not measured. */
       { name: "Residence San Luca",        km: 8.5, url: "https://residencesanluca.it/en/home-page-en/" },
-      { name: "Hotel Porta San Mamolo",    km: 8.2, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/743384be-52f2-4cae-b74f-ca43629975c8" },
       { name: "Hotel Cavour",              km: 7.1, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/fe46fe94-33a3-4720-91ce-cb5bd18c66e1" },
       { name: "Art Hotel Orologio",        km: 7.4, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/832b2412-5321-47b8-a29a-39c0b1edf59f" },
       { name: "Hotel Metropolitan",        km: 6.9, url: "https://withjoy.com/orlando-and-sofia/accommodation-place/465e7038-b3f2-46fe-9f21-a2b328b353d6" },
       /* km for these two is estimated from neighbouring hotels, not measured. */
-      { name: "Hotel Roma",                km: 7.4, url: "https://withjoy.com/orlando-and-sofia/hotel/c5fb212f-3407-4736-a575-b650feeac2f9?skipAvailabilityCheck=true&utm_campaign=hotel_form&utm_medium=web&utm_source=admin_accommodations" },
+      { name: "Hotel Roma",                km: 7.4, url: "https://www.hotelroma.biz/" },
       { name: "Hotel Corona d'Oro",        km: 7.2, url: "https://withjoy.com/stays/cdb86952-0cc7-4c3a-91f0-b72ad377bdee?checkIn=2027-06-11&checkOut=2027-06-13&currency=GBP&eventId=bb485b26-b11f-55c8-a88e-7e446cc5dfa6&provider=zh&utm_campaign=hotel_form&utm_medium=web&utm_source=admin_accommodations" }
     ]
   },
@@ -307,8 +307,8 @@ const SITE = {
       },
       {
         q: { en: "Where should I park?", it: "Dove posso parcheggiare?" },
-        a: { en: ["There’s free parking inside the entrance to Zarri."],
-             it: ["Villa Zarri offre un parcheggio all'interno."] }
+        a: { en: ["There is free parking at Villa Zarri."],
+             it: ["Villa Zarri offre un parcheggio gratuito."] }
       },
       {
         q: { en: "What will the weather be like?", it: "Come sarà il tempo?" },
@@ -328,13 +328,13 @@ const SITE = {
             "Villa Zarri is located just outside Bologna, a short journey from the city centre.",
             "[Via Ronco 1, 40013, Castel Maggiore, BO](https://maps.app.goo.gl/GZpm3Zizqw6Ng2wM8)",
             "By taxi: A taxi from Bologna city centre to Villa Zarri takes around 15-20 minutes, depending on traffic.",
-            "Uber: Uber is available in Bologna."
+            "Uber: Uber is available. However, it is more expensive than local taxi services, so we recommend exploring those options first."
           ],
           it: [
             "Villa Zarri si trova appena fuori Bologna, a pochi minuti dal centro città.",
             "[Via Ronco 1, 40013, Castel Maggiore, BO](https://maps.app.goo.gl/GZpm3Zizqw6Ng2wM8)",
             "In taxi: dal centro di Bologna, il tragitto in taxi dura circa 15-20 minuti, a seconda del traffico.",
-            "Uber: Uber è disponibile a Bologna."
+            "Uber: Uber è disponibile, ma costa più dei taxi locali, quindi vi consigliamo di provare prima quelli."
           ]
         }
       },
@@ -375,8 +375,8 @@ const SITE = {
   /* ------------------------------------------------------------------- bologna
      Joy wrote this page in English only.                                     */
   bologna: {
-    title:   { en: "Spending time in Bologna", it: "Passare del tempo a Bologna" },
-    kicker:  { en: "Living like a local", it: "Vivere come un bolognese" },
+    title:   { en: "Living Like a Local", it: "Vivere da Bolognese" },
+    kicker:  { en: "Spending time in Bologna", it: "Passare del tempo a Bologna" },
 
     /* The painting of Via Saragozza, shown beside the heading. Drop the
        file into images/ under this name. Missing file = quietly skipped. */
@@ -391,7 +391,7 @@ const SITE = {
       ],
       it: [
         "Bologna è un posto molto speciale per noi. Ci torniamo spesso durante l'anno, è una seconda casa e siamo fortunati ad avere tanti amici ad accoglierci. È anche il posto dove Orlando ha fatto la proposta.",
-        "Perdetevi sotto i portici, passeggiate con un gelato in mano, fate il giro dei bar del centro per un caffè. Ci piacerebbe che vi godeste la città quanto noi."
+        "Perdetevi sotto i portici, passeggiate con un gelato in mano, fate il giro dei bar del centro per un caffè. Speriamo possiate godervi un po’ la città!"
       ]
     },
     places: [
@@ -405,7 +405,7 @@ const SITE = {
         text: { en: "For something a little more unexpected: chocolate tortellini. A playful Bolognese specialty.",
                it: "Per qualcosa di più inaspettato: i tortellini di cioccolato." } },
       { icon: "🏛️", name: "Piazza Santo Stefano & Le Sette Chiese",
-        text: { en: "Probably one of the most magical corners of Bologna. Sit on the steps, wander through the Sette Chiese, and take your time.",
+        text: { en: "Probably one of the most magical corners of Bologna. Sit on the steps, wander through the Sette Chiese and take your time.",
                it: "Probabilmente uno degli angoli più magici di Bologna. Sedetevi sui gradini, girate tra le Sette Chiese." } },
       { icon: "🌿", name: "Via d’Azeglio",
         text: { en: "An elegant porticoed street leading from Piazza Maggiore towards the hills.",
@@ -414,11 +414,11 @@ const SITE = {
         text: { en: "Wander through the narrow streets around Via dell'Inferno, Via de' Giudei and Vicolo San Giobbe. One of the quietest and most atmospheric parts of the historic centre.",
                it: "Girate tra le vie strette attorno a Via dell'Inferno, Via de' Giudei e Vicolo San Giobbe. Una delle zone più tranquille e suggestive del centro storico." } },
       { icon: "❤️", name: "Piazza Maggiore & Piazza del Nettuno",
-        text: { en: "The very heart of Bologna. Start here, admire San Petronio, then simply wander into the streets around it.",
-               it: "Il cuore di Bologna. Partite da qui, ammirate San Petronio, poi perdetevi nelle strade intorno." } },
+        text: { en: "The very heart of Bologna. Start here, admire San Petronio and spot the funny secret of the Statua del Nettuno.",
+               it: "Il cuore di Bologna. Partite da qui, ammirate San Petronio e scovate il buffo segreto della Statua del Nettuno." } },
       { icon: "📚", name: "Libreria.coop Ambasciatori",
-        text: { en: "A beautiful old market space turned into a bookshop, food hall and cultural spot.",
-               it: "Un vecchio e bellissimo mercato trasformato in libreria, spazio gastronomico e luogo di cultura." } },
+        text: { en: "A bookshop and a market become one: a food hall and cultural spot.",
+               it: "Una libreria e un mercato diventati una cosa sola: spazio gastronomico e luogo di cultura." } },
       { icon: "💧", name: "La Finestrella di Via Piella",
         text: { en: "A tiny window onto Bologna's hidden canals.",
                it: "Una piccola finestra sui canali nascosti di Bologna." } },
@@ -429,7 +429,7 @@ const SITE = {
         text: { en: "The symbol of Bologna. Walk around Piazza di Porta Ravegnana and look up - then get lost in the streets beyond.",
                it: "Il simbolo di Bologna. Fate il giro di Piazza di Porta Ravegnana e guardate in alto." } },
       { icon: "🍷", name: "Via del Pratello",
-        text: { en: "A favourite for an aperitivo or a late-night drink. Less polished, more lively, and very Bolognese.",
+        text: { en: "A favourite for an aperitivo or a late-night drink. Less polished, more lively and very Bolognese.",
                it: "Una via piena di vita (e un po’ alternativa). Perfetta per un aperitivo o un bicchiere a tarda notte." } },
       { icon: "🌺", name: { en: "The hidden courtyards", it: "I cortili nascosti" },
         text: { en: "One of the best things to do in Bologna is to look through open doorways. Behind the façades you'll find quiet courtyards, little gardens, cloisters and unexpected pockets of green.",
@@ -442,7 +442,7 @@ const SITE = {
         flourish: { en: "But more importantly it's where Orlando popped the question 💍 👰🏻‍♀️",
                it: "Ma soprattutto è dove Orlando ha fatto la fatidica domanda 💍 👰🏻‍♀️" } },
       { icon: "📚", name: { en: "The Archiginnasio Courtyard", it: "Il cortile dell'Archiginnasio" },
-        text: { en: "Step inside the beautiful courtyard of the Archiginnasio, Bologna's historic university building, and look up at the walls and ceilings covered in hundreds of painted and carved coats of arms.",
+        text: { en: "Step inside the beautiful courtyard of the Archiginnasio, Bologna's historic university building and look up at the walls and ceilings covered in hundreds of painted and carved coats of arms.",
                it: "Entrate nel bellissimo cortile dell'Archiginnasio, l'antica sede dell'università di Bologna, e guardate in alto: pareti e soffitti sono coperti da centinaia di stemmi dipinti e scolpiti." } },
       { icon: "🌿", name: { en: "I Colli, The Bologna Hills", it: "I Colli" },
         text: { en: "If you have a car, take a drive through the hills around Bologna - winding roads, greenery and stunning views over the city. Explore around San Luca, Via di Casaglia, Parco Cavaioni and San Michele in Bosco.",
@@ -468,7 +468,7 @@ const SITE = {
       { name: "Va Mo Là",                    note: { en: "An old library that became a restaurant",
                                               it: "Una vecchia biblioteca diventata ristorante" } },
       { name: "Berberè",                     note: { en: "Good pizza!",
-                                              it: "Ottima pizza!" } },
+                                              it: "Ottima pizza!" }, url: "https://maps.app.goo.gl/WSRxcWe681EYGrdk6" },
       { name: "Cremeria Santo Stefano",      note: { en: "Gelato!!",
                                               it: "Gelato!!" },
         url: "https://www.instagram.com/cremeriasantostefano/" },
@@ -506,7 +506,7 @@ const SITE = {
     appsLabel:   { en: "Apps to download on your smartphone:",
                    it: "App da scaricare sullo smartphone:" },
     addToCal:    { en: "Add to Calendar",   it: "Aggiungi al calendario" },
-    directions:  { en: "Directions",        it: "Indicazioni" },
+    directions:  { en: "Directions",        it: "Come arrivare" },
     timeLabel:   { en: "Time",              it: "Orario" },
     whereLabel:  { en: "Where",             it: "Dove" },
     dressLabel:  { en: "Dress code",        it: "Dress code" },

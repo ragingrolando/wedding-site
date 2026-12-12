@@ -360,7 +360,7 @@
                   download: "orlando-sofia-" + ev.cal.start.slice(0, 10) + ".ics",
                   text: t(SITE.ui.addToCal) }),
         ev.tbc ? null :
-        el("a", { class: "btn ghost small", href: mapsUrl(where),
+        el("a", { class: "btn ghost small", href: ev.map || mapsUrl(where),
                   target: "_blank", rel: "noopener", text: t(SITE.ui.directions) })
       ]);
       /* Every detail is a label over a value, in the same two styles, so the
@@ -641,7 +641,7 @@
         /* Two faces on a card that turns: the print, and its back with the
            caption. Only a captioned print gets a back and can be turned. */
         var cell = el("div", { class: "strip-cell" + (cap ? " has-back" : ""),
-                               style: cellStyle(i) }, [
+                               style: cellStyle(i, (c.onTop || []).indexOf(file) > -1) }, [
           el("div", { class: "strip-card" }, [
             el("div", { class: "strip-front" }, [img]),
             cap ? el("div", { class: "strip-back", "aria-hidden": "true" }, [
@@ -692,14 +692,16 @@
      nudged up or down, and lapping over the one before it. The cycles are
      coprime-ish and of different lengths, so the pattern does not read as a
      repeat until well past the number of photos anyone will use. */
-  function cellStyle(i) {
+  /* top: listed in carousel.onTop, so it sits above both neighbours
+     instead of being lapped by the next print. */
+  function cellStyle(i, top) {
     var turn = [-3.4, 2.2, -1.4, 3.1, -2.3, 1.5, -2.9, 2.7];
     var lift = [4, -3, 6, -5, 2, -6, 5];
     var lap  = [26, 18, 30, 20, 24];
     return "transform:rotate(" + turn[i % turn.length] + "deg)" +
            " translateY(" + lift[i % lift.length] + "px);" +
            "margin-left:-" + lap[i % lap.length] + "px;" +
-           "z-index:" + (10 + (i % 3));
+           "z-index:" + (top ? 20 : 10 + (i % 3));
   }
 
   /* An endless row, in both directions. The track holds the list twice and

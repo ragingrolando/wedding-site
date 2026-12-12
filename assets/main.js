@@ -640,7 +640,8 @@
            the two passes would disagree and the loop would visibly jump. */
         /* Two faces on a card that turns: the print, and its back with the
            caption. Only a captioned print gets a back and can be turned. */
-        var cell = el("div", { class: "strip-cell" + (cap ? " has-back" : ""),
+        var cell = el("div", { class: "strip-cell" + (cap ? " has-back" : "") +
+                                        ((c.big || []).indexOf(file) > -1 ? " big" : ""),
                                style: cellStyle(i, (c.onTop || []).indexOf(file) > -1) }, [
           el("div", { class: "strip-card" }, [
             el("div", { class: "strip-front" }, [img]),

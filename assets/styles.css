@@ -357,6 +357,10 @@ h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
      Pointer events pass through to .strip so the row still drags. */
   pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
 }
+/* carousel.big: the whole print 18% larger, image and mount, in the layout
+   (not `scale`, which hover uses and which would not push neighbours). */
+.strip-cell.big .strip-img{width:calc(clamp(112px,13.5vw,152px) * 1.18)}
+.strip-cell.big .strip-front{padding:11px 11px 35px}
 /* Reduced motion: main.js stops the drift; here the hover grows instantly. */
 @media (prefers-reduced-motion:reduce){
   .strip-cell,.strip-card{transition:none}
@@ -365,6 +369,7 @@ h1,h2,h3,.brand,.nm,.gate-kicker,.gate-title,.mono,.hero-names{
   .strip-front{padding:7px 7px 24px}
   .strip-back{padding:10px}
   .strip-back p{font-size:19px}
+  .strip-cell.big .strip-front{padding:8px 8px 28px}
   .strip-track{padding:20px 24px 24px}
   /* No hover here, so no room was added for it: undo the desktop offsets. */
   .strip{margin:clamp(30px,4.5vw,48px) 0 0}

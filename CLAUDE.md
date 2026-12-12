@@ -438,6 +438,12 @@ instead of 10-12 and lapped by the next). Holds `story-1.webp`, the New York
 gallery photo, asked for December 2026. Hover (40) and turned (30) still
 beat it.
 
+**`carousel.big` lists prints made 18% larger** (`.strip-cell.big`): image
+width and mount padding times 1.18, in the layout, so neighbours make room.
+Not the `scale` property, which hover already uses. Holds `story-1.webp`,
+which was also moved to 4th in `images` (December 2026). At 1440 it measures
+213px against 175-181; its hover shadow still fits inside the clip.
+
 A missing file drops out; if every file is missing the strip removes itself
 after four seconds rather than leaving an empty band.
 

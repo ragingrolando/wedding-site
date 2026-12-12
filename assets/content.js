@@ -123,12 +123,14 @@ const SITE = {
      buildStrip(SITE.carousel) call in main.js to put it somewhere else. */
   carousel: {
     alt:    { en: "Orlando and Sofia", it: "Orlando e Sofia" },
-    images: ["story-1.webp",  "story-2.webp",  "story-3.webp",  "story-4.webp",
+    images: ["story-2.webp",  "story-3.webp",  "story-4.webp",  "story-1.webp",
              "story-5.webp",  "story-6.webp",  "story-7.webp",  "story-8.webp",
              "story-9.webp",  "story-10.webp", "story-11.webp", "story-12.webp",
              "story-13.webp", "story-14.webp", "story-16.webp"],
     /* Drawn above both neighbours rather than lapped by the next print. */
     onTop: ["story-1.webp"],
+    /* Printed 18% larger than the rest. */
+    big:   ["story-1.webp"],
     /* Written on the back of each print. Tap or click a photo to turn it
        over. A photo with no caption here does not turn. Keep them short:
        the back is about 150px wide, so three short lines at most. */

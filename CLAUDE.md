@@ -297,7 +297,7 @@ inside a `p` is not centring the `p`; give it `margin-inline:auto`.
 
 Hotel Porta San Mamolo was removed and Hotel Roma now links to its own
 site, `hotelroma.biz`, not Joy (December 2026). The Italian nav label is
-"Hotels", not "Dormire".
+"Hotel" (Italian plural takes no s), not "Dormire".
 
 **The section has no intro paragraph.** The Joy line ("book … using the
 wedding code ORLANDO-SOFIA") was removed on request, November 2026, so the

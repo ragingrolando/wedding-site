@@ -168,7 +168,7 @@ const SITE = {
     { id: "when",      label: { en: "When & Where", it: "Quando e Dove" } },
     { id: "dress",     label: { en: "Dress Code",   it: "Dress Code" } },
     { id: "transport", label: { en: "Transport",    it: "Trasporti" } },
-    { id: "stay",      label: { en: "Stay",         it: "Hotels" } },
+    { id: "stay",      label: { en: "Stay",         it: "Hotel" } },
     { id: "gifts",     label: { en: "Gifts",        it: "Regali" } },
     { id: "bologna",   label: { en: "Bologna",      it: "Bologna" } },
     /* afterRsvp: rendered below the RSVP section and its photo strip. */

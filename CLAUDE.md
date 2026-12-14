@@ -120,6 +120,23 @@ or "Entra" instead of "button". Change the word there, the glyph in
 password box and an arrow, and nothing telling them what to type, so send the
 `?k=` links rather than the bare URL.
 
+### The password expires after 30 minutes away
+
+`gate.idleMinutes` (30) in `content.js`; 0 turns it off. Added December 2026
+because a refresh never asked again. "Away" means no tab showing the site is
+visible: closed, or hidden behind another tab or app. A visible tab counts as
+looking, so a slow reader is never thrown out.
+
+`os-gate-seen` in localStorage is the last moment it was on screen, shared by
+all tabs: written when the gate opens, every minute while visible, and on hide
+or close. Checked on load and whenever a tab comes back into view; if
+expired, the gate closes in place. The stored password is kept, so Friday
+survives, but it no longer opens the gate on its own. Visitors from before
+the change have no timestamp and count as expired.
+
+**A `?k=` link still walks straight in**, every time it is tapped. The timeout
+only bites on a bare address, a bookmark, or a reopened tab.
+
 ### It hides a card, it does not keep a secret
 
 Both passwords are written in `assets/content.js`, which anyone can open in a

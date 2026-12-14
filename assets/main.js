@@ -934,6 +934,64 @@
     var k = gateKeys();
     try { localStorage.setItem(GATE_KEY, which === "friday" ? k.friday : k.day); } catch (e) {}
     if (which === "friday") grantFriday(true);
+    markSeen();
+  }
+
+  /* ------------------------------------------------------ idle timeout
+     The password is asked again once the site has been off screen for
+     gate.idleMinutes. "On screen" means a tab showing it is visible, so a
+     guest reading slowly is never thrown out; one who closes the tab, or
+     switches away, for longer than that has to type it again.
+
+     The last moment it was on screen is SEEN_KEY in localStorage, shared by
+     every tab. It is written when the gate opens, every minute while a tab
+     is visible, and as a tab is hidden or closed. On load, and whenever a
+     tab comes back into view, it is compared with now.
+
+     The stored password itself is kept when the timeout fires, so the
+     Friday entitlement is not lost; it just stops opening the gate until
+     someone types a password again. A visitor with a stored password and
+     no SEEN_KEY (everyone from before this change) counts as expired.     */
+  var SEEN_KEY = "os-gate-seen";
+
+  function idleMs() {
+    var m = Number(SITE.gate && SITE.gate.idleMinutes);
+    return m > 0 ? m * 60000 : 0;
+  }
+  function markSeen() {
+    try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch (e) {}
+  }
+  function idleExpired() {
+    var ms = idleMs();
+    if (!ms) return false;
+    try {
+      var seen = Number(localStorage.getItem(SEEN_KEY));
+      return !seen || Date.now() - seen > ms;
+    } catch (e) { return false; }
+  }
+  /* Called when a tab comes back into view. If the site has been off screen
+     too long, close the gate in place; otherwise just note it is seen. */
+  function checkIdle() {
+    if (document.visibilityState === "hidden") return;
+    var g = SITE.gate;
+    if (gateOpen && g && g.enabled && g.password && idleExpired()) {
+      gateOpen = false;
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (gateOpen) markSeen();
+  }
+  if (idleMs()) {
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { if (gateOpen) markSeen(); }
+      else checkIdle();
+    });
+    window.addEventListener("pagehide", function () { if (gateOpen) markSeen(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) checkIdle(); });
+    setInterval(function () {
+      if (gateOpen && document.visibilityState === "visible") markSeen();
+    }, 60000);
   }
 
   function gatePassed() {
@@ -952,7 +1010,11 @@
     }
     try {
       var stored = localStorage.getItem(GATE_KEY), k = gateKeys();
-      return !!stored && (stored === k.day || (!!k.friday && stored === k.friday));
+      var ok = !!stored && (stored === k.day || (!!k.friday && stored === k.friday));
+      if (!ok || idleExpired()) return false;
+      gateOpen = true;
+      markSeen();
+      return true;
     } catch (e) { return false; }
   }
 

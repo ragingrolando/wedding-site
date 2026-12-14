@@ -95,6 +95,10 @@ const SITE = {
        Neither is a secret: this file is public. */
     password:       "baci",
     fridayPassword: "espresso",
+    /* Minutes a guest can be away before the password is asked again.
+       "Away" means the site has not been on screen: every tab closed, or
+       hidden behind another tab or app. 0 turns the timeout off. */
+    idleMinutes:    30,
     /* title, blurb and hint were removed on request. main.js omits each of
        them when the key is absent, so the card closes up cleanly. Add any
        of them back as { en: "...", it: "..." } and it reappears. */
